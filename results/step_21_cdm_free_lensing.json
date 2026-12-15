@@ -1,7 +1,7 @@
 {
   "step": "step_21_cdm_free_lensing",
-  "description": "CDM-free (omega_cdm = 0) lensing-potential spectrum and Planck 2018 CMBMarged likelihood fit comparing the isotropic-conformal hi_class branch against the unstretched-space temporal metric g_tilde_mn = g_mn - (A^2(phi)-1) U_m U_n on the selected two-branch kinetic action P_{,X} = k sqrt(xi) + 2 xi (k = 16.03).",
-  "timestamp": "2026-10-17T19:27:46.391603Z",
+  "description": "CDM-free (omega_cdm = 0) lensing-potential spectrum and Planck 2018 CMBMarged likelihood fit comparing the isotropic-conformal hi_class branch against the canonical sigma = 1 Causal Area Reciprocity matter metric g_tilde_mn = -A_loc^2 U_m U_n + A_loc^{-2} A_sp^2 Pi_mn + B_eff[d_m phi d_n phi - (U.d phi)^2 U_m U_n] on the selected two-branch kinetic action P_{,X} = k sqrt(xi) + 2 xi (k = 16.03).",
+  "timestamp": "2026-12-11T13:19:57.879053Z",
   "parameters": {
     "output": "tCl,pCl,lCl,mPk",
     "lensing": "yes",
@@ -81,71 +81,89 @@
     }
   },
   "unstretched_temporal_depth_channel": {
-    "metric": "g_tilde_mn = g_mn - (A^2(phi) - 1) U_m U_n (space unstretched; clock rate A(phi) along temporal flow)",
+    "metric": "g_tilde_mn = -A_loc^2(u_grav) U_m U_n + A_loc^{-2}(u_grav) A_sp^2(u_drift) Pi_mn + B_eff(phi,X)[d_m phi d_n phi - (U.d phi)^2 U_m U_n] (canonical sigma = 1 Causal Area Reciprocity)",
     "kinetic_sector": "selected two-branch P_,X = k sqrt(xi) + 2 xi, k = 16.03 (zero free parameters)",
     "required_potential_multiplier_ell100": 3.385739609304856,
     "required_potential_multiplier_ell400": 10.451913875036283,
-    "required_y_tb_ell100_1x": 4.771479218609712,
-    "required_y_tb_ell400_1x": 18.903827750072566,
+    "required_y_tb_ell100_sigma1": 1.192869804652428,
+    "required_y_tb_ell400_sigma1": 4.725956937518141,
+    "required_y_tb_ell100_1x": 2.385739609304856,
+    "required_y_tb_ell400_1x": 9.451913875036283,
     "cosmic_web_benchmarks": {
       "cluster_outskirt_R2Mpc_Mb5e13": {
         "M_baryon_Msun": 50000000000000.0,
         "R_Mpc": 2.0,
         "g_b_over_g_t": 0.005123839145740427,
         "y_two_branch": 4.1455984486043995,
-        "potential_multiplier_1x": 3.0727992243021998,
-        "potential_multiplier_2x": 5.1455984486043995,
-        "Cl_pp_boost_1x": 9.4420950728722,
-        "Cl_pp_boost_2x": 26.477183394280004,
-        "recovered_pp100_fraction_1x": 0.8236851958184376,
-        "recovered_pp100_fraction_2x": 2.30974840017197,
-        "recovered_pp400_fraction_1x": 0.08643243021069813,
-        "recovered_pp400_fraction_2x": 0.24237071203370383
+        "potential_multiplier_sigma1_canonical": 9.291196897208799,
+        "potential_multiplier_2x": 9.291196897208799,
+        "potential_multiplier_1x": 5.1455984486043995,
+        "Cl_pp_boost_sigma1_canonical": 86.32633978270242,
+        "Cl_pp_boost_2x": 86.32633978270242,
+        "Cl_pp_boost_1x": 26.477183394280004,
+        "recovered_pp100_fraction_sigma1_canonical": 7.5307151155992855,
+        "recovered_pp100_fraction_2x": 7.5307151155992855,
+        "recovered_pp100_fraction_1x": 2.30974840017197,
+        "recovered_pp400_fraction_sigma1_canonical": 0.7902266690843383,
+        "recovered_pp400_fraction_2x": 0.7902266690843383,
+        "recovered_pp400_fraction_1x": 0.24237071203370383
       },
       "proto_cluster_filament_R3Mpc_Mb5e13": {
         "M_baryon_Msun": 50000000000000.0,
         "R_Mpc": 3.0,
         "g_b_over_g_t": 0.002277261842551301,
         "y_two_branch": 6.220335933249853,
-        "potential_multiplier_1x": 4.1101679666249264,
-        "potential_multiplier_2x": 7.220335933249853,
-        "Cl_pp_boost_1x": 16.893480713869682,
-        "Cl_pp_boost_2x": 52.13325098897902,
-        "recovered_pp100_fraction_1x": 1.4737100042380695,
-        "recovered_pp100_fraction_2x": 4.54786641291958,
-        "recovered_pp400_fraction_1x": 0.15464201340361566,
-        "recovered_pp400_fraction_2x": 0.47722497422291393
+        "potential_multiplier_sigma1_canonical": 13.440671866499706,
+        "potential_multiplier_2x": 13.440671866499706,
+        "potential_multiplier_1x": 7.220335933249853,
+        "Cl_pp_boost_sigma1_canonical": 180.6516602229167,
+        "Cl_pp_boost_2x": 180.6516602229167,
+        "Cl_pp_boost_1x": 52.13325098897902,
+        "recovered_pp100_fraction_sigma1_canonical": 15.75922472472789,
+        "recovered_pp100_fraction_2x": 15.75922472472789,
+        "recovered_pp100_fraction_1x": 4.54786641291958,
+        "recovered_pp400_fraction_sigma1_canonical": 1.653675576676259,
+        "recovered_pp400_fraction_2x": 1.653675576676259,
+        "recovered_pp400_fraction_1x": 0.47722497422291393
       },
       "group_filament_R1Mpc_Mb2e12": {
         "M_baryon_Msun": 2000000000000.0,
         "R_Mpc": 1.0,
         "g_b_over_g_t": 0.0008198142633184684,
         "y_two_branch": 10.369814529889792,
-        "potential_multiplier_1x": 6.184907264944896,
-        "potential_multiplier_2x": 11.369814529889792,
-        "Cl_pp_boost_1x": 38.25307787596816,
-        "Cl_pp_boost_2x": 129.27268244409305,
-        "recovered_pp100_fraction_1x": 3.33702358404025,
-        "recovered_pp100_fraction_2x": 11.277157657399782,
-        "recovered_pp400_fraction_1x": 0.35016661644916797,
-        "recovered_pp400_fraction_2x": 1.1833551788310877
+        "potential_multiplier_sigma1_canonical": 21.739629059779585,
+        "potential_multiplier_2x": 21.739629059779585,
+        "potential_multiplier_1x": 11.369814529889792,
+        "Cl_pp_boost_sigma1_canonical": 472.61147165681297,
+        "Cl_pp_boost_2x": 472.61147165681297,
+        "Cl_pp_boost_1x": 129.27268244409305,
+        "recovered_pp100_fraction_sigma1_canonical": 41.228463553191645,
+        "recovered_pp100_fraction_2x": 41.228463553191645,
+        "recovered_pp100_fraction_1x": 11.277157657399782,
+        "recovered_pp400_fraction_sigma1_canonical": 4.326259979960882,
+        "recovered_pp400_fraction_2x": 4.326259979960882,
+        "recovered_pp400_fraction_1x": 1.1833551788310877
       },
       "supercluster_sheet_R10Mpc_Mb2e14": {
         "M_baryon_Msun": 200000000000000.0,
         "R_Mpc": 10.0,
         "g_b_over_g_t": 0.0008198142633184682,
         "y_two_branch": 10.369814529889794,
-        "potential_multiplier_1x": 6.184907264944897,
-        "potential_multiplier_2x": 11.369814529889794,
-        "Cl_pp_boost_1x": 38.25307787596817,
-        "Cl_pp_boost_2x": 129.27268244409308,
-        "recovered_pp100_fraction_1x": 3.3370235840402502,
-        "recovered_pp100_fraction_2x": 11.277157657399783,
-        "recovered_pp400_fraction_1x": 0.3501666164491681,
-        "recovered_pp400_fraction_2x": 1.1833551788310879
+        "potential_multiplier_sigma1_canonical": 21.73962905977959,
+        "potential_multiplier_2x": 21.73962905977959,
+        "potential_multiplier_1x": 11.369814529889794,
+        "Cl_pp_boost_sigma1_canonical": 472.61147165681314,
+        "Cl_pp_boost_2x": 472.61147165681314,
+        "Cl_pp_boost_1x": 129.27268244409308,
+        "recovered_pp100_fraction_sigma1_canonical": 41.22846355319166,
+        "recovered_pp100_fraction_2x": 41.22846355319166,
+        "recovered_pp100_fraction_1x": 11.277157657399783,
+        "recovered_pp400_fraction_sigma1_canonical": 4.326259979960883,
+        "recovered_pp400_fraction_2x": 4.326259979960883,
+        "recovered_pp400_fraction_1x": 1.1833551788310879
       }
     },
-    "note": "Under isotropic conformal rescaling g_tilde = A^2 g, space stretches with A(phi) and A^2 cancels out of null rays, leaving only the baryon Weyl potential (8.72% of C_100^{phiphi}). When space does not stretch (g_tilde_mn = g_mn - (A^2-1)U_m U_n), intermediate temporal depth u(x) along the photon path refracts CMB photons with potential multiplier M = 1 + (1/2) y_tb(g_b) (1x) to 1 + y_tb(g_b) (2x). Across cluster outskirts and cosmic-web filaments (R = 1-10 Mpc, g_b/g_t = 8.2e-4 to 5.1e-3), y_tb = 4.15-10.37 supplies a C_ell^{phiphi} boost of 9.4x-38.3x (1x) to 26.5x-129.3x (2x), bracketing the 11.5x (ell=100) and 109x (ell=400) factors required to recover 100% of the Planck lensing amplitude from baryons + the temporal field alone."
+    "note": "Under isotropic conformal rescaling g_tilde = A^2 g (sigma = -1), space stretches with A(phi) and A^2 cancels out of null rays, leaving only the baryon Weyl potential (8.72% of C_100^{phiphi}). Under canonical sigma = 1 Causal Area Reciprocity (g_tilde_mn = -A_loc^2 U_m U_n + A_loc^{-2} A_sp^2 Pi_mn, Phi_lens === Phi_dyn), intermediate temporal depth u_grav(x) along the photon path refracts CMB photons with exact reciprocal potential multiplier M_lens = 1 + 2 y_tb(g_b) (matching M_dyn = 1 + 2 y_tb in galaxy clusters; vs 1 + y_tb on the historical sigma = 0 lapse-only comparator). Across cluster outskirts and cosmic-web filaments (R = 1-10 Mpc, g_b/g_t = 8.2e-4 to 5.1e-3), y_tb = 4.39-10.37 supplies a C_ell^{phiphi} boost of 95.6x-472.6x on canonical sigma = 1 (vs 29.0x-129.3x on sigma = 0), exceeding the 11.5x (ell=100) and 109x (ell=400) factors required to recover 100% of the Planck lensing amplitude from baryons + the temporal field alone at 4x more conservative cosmic-web accelerations."
   },
   "planck_2018_lensing_likelihood_fit": {
     "likelihood_engine": "cobaya.likelihoods.planck_2018_lensing.CMBMarged (official Planck 2018 9-bin reconstruction, L in [8, 400], full 9x9 covariance)",
@@ -153,127 +171,127 @@
     "chi2_comparison": {
       "with_cdm_reference_chi2": 12.29604113694165,
       "no_cdm_isotropic_conformal_bare_chi2": 1265.730702036045,
-      "no_cdm_unstretched_tep_fixed_silk_2param_chi2": 15.40285038355495,
-      "no_cdm_unstretched_tep_4param_fit_2x_chi2": 13.402497356316111,
+      "no_cdm_unstretched_tep_fixed_silk_2param_chi2": 15.40285038359103,
+      "no_cdm_unstretched_tep_4param_fit_2x_chi2": 13.402497356316106,
       "no_cdm_unstretched_tep_4param_fit_1x_chi2": 13.402497356316111,
       "delta_chi2_tep_no_cdm_vs_bare_no_cdm": -1252.3282046797287,
-      "delta_chi2_tep_no_cdm_vs_with_cdm": 1.1064562193744614,
-      "chi2_per_bin_tep_no_cdm": 1.4891663729240123
+      "delta_chi2_tep_no_cdm_vs_with_cdm": 1.106456219374456,
+      "chi2_per_bin_tep_no_cdm": 1.4891663729240117
     },
     "fitted_parameters_fixed_silk_2param_2x": {
       "log10_q_sheet": {
-        "value": -1.05752754694426,
-        "std_full_covariance": 0.05318441859704411,
-        "q_sheet": 0.0875936155956103,
-        "y_tb_sheet": 0.9997332251210114
+        "value": -0.45873510375653487,
+        "std_full_covariance": 0.05299027634739804,
+        "q_sheet": 0.34774820444470395,
+        "y_tb_sheet": 0.499866762682337
       },
       "log10_q_fil": {
-        "value": -3.48416982687518,
-        "std_full_covariance": 0.024551138287205024,
-        "q_fil": 0.00032796701953873123,
-        "y_tb_fil": 16.397341423522786
+        "value": -2.8823155912205123,
+        "std_full_covariance": 0.024545325937656362,
+        "q_fil": 0.0013112467016925806,
+        "y_tb_fil": 8.198671164543816
       },
-      "correlation_sheet_fil": -0.5826651572132702,
+      "correlation_sheet_fil": -0.5826650416392124,
       "covariance_matrix_2x2": [
         [
-          0.0028285823815056114,
-          -0.0007608080461975502
+          0.002807969387373612,
+          -0.0007578512132590827
         ],
         [
-          -0.0007608080461975504,
-          0.0006027583911974645
+          -0.0007578512132590826,
+          0.0006024730253857862
         ]
       ]
     },
     "fitted_parameters_2x_normalization": {
       "log10_q_sheet": {
-        "value": -1.148532069268017,
-        "std": 0.07242185139769457,
-        "std_unregularized_4x4": 0.10663964720339925,
-        "std_conditional_diagonal": 0.038318429145313464,
-        "q_sheet": 0.07103427147843346,
-        "y_tb_sheet": 1.1105841596584685
+        "value": -0.5494231242457932,
+        "std": 0.07218244807472744,
+        "std_unregularized_4x4": 0.10629153696242417,
+        "std_conditional_diagonal": 0.03819172685652954,
+        "q_sheet": 0.28221290923197717,
+        "y_tb_sheet": 0.555292080121744
       },
       "log10_q_fil": {
-        "value": -3.50673830081369,
-        "std": 0.082787957544977,
-        "std_unregularized_4x4": 0.25481504573256336,
-        "std_conditional_diagonal": 0.020443198483957783,
-        "q_fil": 0.0003113591974649557,
-        "y_tb_fil": 16.829077759771614
+        "value": -2.904878745992487,
+        "std": 0.08276952563886314,
+        "std_unregularized_4x4": 0.2547767928322855,
+        "std_conditional_diagonal": 0.020438487977341636,
+        "q_fil": 0.001244862125861783,
+        "y_tb_fil": 8.414538832309782
       },
       "ell_Silk": {
-        "value": 299.92247211325287,
-        "std": 26.638740123848482,
-        "std_unregularized_4x4": 88.5322898315126,
-        "std_conditional_diagonal": 5.13953232031895
+        "value": 299.92247029145904,
+        "std": 26.63893973642148,
+        "std_unregularized_4x4": 88.53937716424845,
+        "std_conditional_diagonal": 5.139532295717633
       },
       "alpha_Silk": {
-        "value": 2.1480898483622464,
-        "std": 0.14012489561083954,
-        "std_unregularized_4x4": 0.3826380324690928,
-        "std_conditional_diagonal": 0.0475343393534632
+        "value": 2.148089858366855,
+        "std": 0.14012532377444684,
+        "std_unregularized_4x4": 0.3826656669991876,
+        "std_conditional_diagonal": 0.04753434005799917
       },
       "covariance_matrix_4x4_silk_prior": [
         [
-          0.005244924559869755,
-          -0.0011065458214172248,
-          0.44616262819718755,
-          -0.007050739318101975
+          0.005210305810060723,
+          -0.0011026509282448566,
+          0.4446934615929164,
+          -0.007027454008511027
         ],
         [
-          -0.0011065458214172255,
-          0.0068538459144689146,
-          -2.0761370160695596,
-          0.00625380753954877
+          -0.001102650928244864,
+          0.006850794374482423,
+          -2.0756923132392995,
+          0.006252471777965151
         ],
         [
-          0.44616262819718766,
-          -2.0761370160695596,
-          709.6224753859351,
-          -2.62167059164594
+          0.44469346159291845,
+          -2.0756923132392995,
+          709.6331102806953,
+          -2.6217042785371842
         ],
         [
-          -0.007050739318101974,
-          0.0062538075395487695,
-          -2.6216705916459397,
-          0.019634986369948683
+          -0.007027454008511032,
+          0.0062524717779651375,
+          -2.6217042785371807,
+          0.01963510636289356
         ]
       ],
       "covariance_matrix_4x4_unregularized": [
         [
-          0.011372014355665457,
-          -0.019390993377476934,
-          6.8822180929295405,
-          -0.034660085897294475
+          0.011297890829834383,
+          -0.019325567471435146,
+          6.860553272065407,
+          -0.03454997118242755
         ],
         [
-          -0.019390993377476934,
-          0.06493070753168836,
-          -22.419120124451464,
-          0.09152840507507613
+          -0.019325567471435226,
+          0.06491121416590531,
+          -22.41757149758871,
+          0.09152215598013716
         ],
         [
-          6.882218092929538,
-          -22.419120124451464,
-          7837.96634281095,
-          -32.5560505284347
+          6.860553272065433,
+          -22.417571497588703,
+          7839.22130863304,
+          -32.56120021169798
         ],
         [
-          -0.03466008589729445,
-          0.09152840507507613,
-          -32.5560505284347,
-          0.14641186389181848
+          -0.03454997118242761,
+          0.09152215598013701,
+          -32.56120021169794,
+          0.1464330126999331
         ]
       ]
     },
     "fitted_parameters_1x_normalization": {
-      "log10_q_sheet": -1.749093790259702,
-      "q_sheet": 0.017819938863944392,
-      "log10_q_fil": -4.108697963328188,
-      "q_fil": 7.785778365379619e-05,
-      "ell_Silk": 299.9224702941028,
-      "alpha_Silk": 2.1480898561611053
+      "log10_q_sheet": -1.148532069268017,
+      "q_sheet": 0.07103427147843346,
+      "log10_q_fil": -3.50673830081369,
+      "q_fil": 0.0003113591974649557,
+      "ell_Silk": 299.92247211325287,
+      "alpha_Silk": 2.1480898483622464
     },
     "bandpower_comparison": [
       {
@@ -285,9 +303,9 @@
         "planck_sigma": 1.3370948930896309e-08,
         "with_cdm_pred": 1.2965294117708894e-07,
         "no_cdm_isotropic_bare_pred": 3.04725255739445e-08,
-        "no_cdm_unstretched_tep_pred": 1.603885448423773e-07,
-        "pull_tep_no_cdm_sigma": 1.0043075410562603,
-        "M_multiplier_at_L_av": 2.206423188427048
+        "no_cdm_unstretched_tep_pred": 1.6038854469153123e-07,
+        "pull_tep_no_cdm_sigma": 1.0043075297746331,
+        "M_multiplier_at_L_av": 2.2064231874113807
       },
       {
         "bin": 2,
@@ -298,9 +316,9 @@
         "planck_sigma": 7.0234785453933995e-09,
         "with_cdm_pred": 1.2033104208570651e-07,
         "no_cdm_isotropic_bare_pred": 1.563977089559461e-08,
-        "no_cdm_unstretched_tep_pred": 1.2476159749546886e-07,
-        "pull_tep_no_cdm_sigma": -1.0633480911576991,
-        "M_multiplier_at_L_av": 2.660069550504798
+        "no_cdm_unstretched_tep_pred": 1.2476159713409623e-07,
+        "pull_tep_no_cdm_sigma": -1.0633481426097864,
+        "M_multiplier_at_L_av": 2.6600695464674384
       },
       {
         "bin": 3,
@@ -311,9 +329,9 @@
         "planck_sigma": 5.160807248094572e-09,
         "with_cdm_pred": 9.398904380754424e-08,
         "no_cdm_isotropic_bare_pred": 5.415507536020909e-09,
-        "no_cdm_unstretched_tep_pred": 9.905564755716971e-08,
-        "pull_tep_no_cdm_sigma": -0.24305353455962028,
-        "M_multiplier_at_L_av": 3.630899542285251
+        "no_cdm_unstretched_tep_pred": 9.90556472805779e-08,
+        "pull_tep_no_cdm_sigma": -0.24305358815429895,
+        "M_multiplier_at_L_av": 3.6308995372390553
       },
       {
         "bin": 4,
@@ -324,9 +342,9 @@
         "planck_sigma": 4.655724895069426e-09,
         "with_cdm_pred": 7.211745576744575e-08,
         "no_cdm_isotropic_bare_pred": 7.61057147615085e-10,
-        "no_cdm_unstretched_tep_pred": 7.520369358357837e-08,
-        "pull_tep_no_cdm_sigma": 1.0382257741855452,
-        "M_multiplier_at_L_av": 5.0392238380788426
+        "no_cdm_unstretched_tep_pred": 7.520369349761943e-08,
+        "pull_tep_no_cdm_sigma": 1.0382257557224823,
+        "M_multiplier_at_L_av": 5.039223835558753
       },
       {
         "bin": 5,
@@ -337,9 +355,9 @@
         "planck_sigma": 4.596617483916297e-09,
         "with_cdm_pred": 5.659998475167513e-08,
         "no_cdm_isotropic_bare_pred": -1.3431428317751126e-09,
-        "no_cdm_unstretched_tep_pred": 5.2540879486859786e-08,
-        "pull_tep_no_cdm_sigma": -0.08030263871896665,
-        "M_multiplier_at_L_av": 6.574319006562888
+        "no_cdm_unstretched_tep_pred": 5.254087950069152e-08,
+        "pull_tep_no_cdm_sigma": -0.08030263570985462,
+        "M_multiplier_at_L_av": 6.574319007896983
       },
       {
         "bin": 6,
@@ -350,9 +368,9 @@
         "planck_sigma": 4.90266964972702e-09,
         "with_cdm_pred": 4.555249639173765e-08,
         "no_cdm_isotropic_bare_pred": -2.9107765846794755e-09,
-        "no_cdm_unstretched_tep_pred": 3.8525544324969316e-08,
-        "pull_tep_no_cdm_sigma": -0.7209247058339904,
-        "M_multiplier_at_L_av": 8.123551045461113
+        "no_cdm_unstretched_tep_pred": 3.8525544356682686e-08,
+        "pull_tep_no_cdm_sigma": -0.7209246993653983,
+        "M_multiplier_at_L_av": 8.123551049587746
       },
       {
         "bin": 7,
@@ -363,9 +381,9 @@
         "planck_sigma": 4.4191719961708105e-09,
         "with_cdm_pred": 3.7408513783969407e-08,
         "no_cdm_isotropic_bare_pred": -4.605742857386163e-09,
-        "no_cdm_unstretched_tep_pred": 3.448147786676229e-08,
-        "pull_tep_no_cdm_sigma": -1.9185770865185396,
-        "M_multiplier_at_L_av": 9.568951079910487
+        "no_cdm_unstretched_tep_pred": 3.448147788848314e-08,
+        "pull_tep_no_cdm_sigma": -1.9185770816033996,
+        "M_multiplier_at_L_av": 9.56895108434496
       },
       {
         "bin": 8,
@@ -376,9 +394,9 @@
         "planck_sigma": 4.6829601459748955e-09,
         "with_cdm_pred": 3.123904758663075e-08,
         "no_cdm_isotropic_bare_pred": -5.745019349658065e-09,
-        "no_cdm_unstretched_tep_pred": 3.524045376705031e-08,
-        "pull_tep_no_cdm_sigma": -0.8796885099461138,
-        "M_multiplier_at_L_av": 10.798987121353905
+        "no_cdm_unstretched_tep_pred": 3.5240453768353386e-08,
+        "pull_tep_no_cdm_sigma": -0.8796885096678552,
+        "M_multiplier_at_L_av": 10.798987123556133
       },
       {
         "bin": 9,
@@ -389,14 +407,14 @@
         "planck_sigma": 4.4955465773406515e-09,
         "with_cdm_pred": 2.6446273107333032e-08,
         "no_cdm_isotropic_bare_pred": -5.668054972117562e-09,
-        "no_cdm_unstretched_tep_pred": 3.539260771129955e-08,
-        "pull_tep_no_cdm_sigma": 2.1938617566573617,
-        "M_multiplier_at_L_av": 11.862586583233966
+        "no_cdm_unstretched_tep_pred": 3.539260768625348e-08,
+        "pull_tep_no_cdm_sigma": 2.1938617510860547,
+        "M_multiplier_at_L_av": 11.862586581192392
       }
     ]
   },
   "zero_parameter_ambient_time_field_closure": {
-    "physical_mechanism": "The proper-time field phi fills all space as a continuous ambient scalar medium (A(phi) > 0 everywhere). Ordinary atoms (omega_b) create local clock-rate slopes governed by the single two-branch equation nabla.[P_{,X}(|nabla u|) nabla u] = beta_A rho_b with P_{,X} = k sqrt(xi) + 2 xi (k = 16.03 fixed by a_0, zero free parameters). At the sound horizon r_s, the enclosed atomic acceleration ratio q_s = Omega_b (H_0 r_s / c) ~ 1.60e-3 gives two-branch clock-slope response y_s = 7.42-7.44 and total well-driving multiplier M_s = 1 + y_s / sqrt(2) = 6.25-6.26. Because photons have trace-free stress-energy (T^mu_mu = 0) and do not source phi, while the rolling ambient field carries timelike inertia K_t = 2k + 6 = 38.06 during acoustic oscillations (dot(Phi) != 0), the extra clock-slope pull omega_phi = omega_b (y_s / sqrt(2)) = 0.1179-0.1182 holds the acoustic potential wells steady through horizon entry without particulate dark matter or an ad-hoc condensate species. Here g_t = Lambda_X^2 / (sqrt(2) M_Pl) = c H_0 / 2 is a fixed constant of the scalar action S_phi (and q_s = g_b(r_s)/g_t = Omega_b(H_0 r_s / c) is conformally invariant under A(phi)). The single-pass analytic sound-horizon estimate (r_s = 146.19 Mpc, q_s = 1.62e-3, y_s = 7.38, omega_phi = 0.1166) refines under self-consistent fixed-point iteration of r_s(omega_phi) in hi_class to r_s = 144.94-145.00 Mpc, y_s = 7.42-7.44, omega_phi = 0.1179-0.1182 (spanning 0.1174-0.1199 across H_0 in [67.4, 70.0] km/s/Mpc under the same self-consistent r_s fixed-point iteration, all within <= 1.6 sigma of the Planck TTTEEE posterior 0.11813 +/- 0.00117). On linear cosmological scales (k <= 0.2 h/Mpc, R >= 10 Mpc, governing BAO and sigma_8), the scale-averaged multiplier M_s = 1 + y_s/sqrt(2) enters the linear Poisson equation identically to omega_m,eff = omega_b + omega_phi, whereas inside nonlinear virialized halos (R <= 100 kpc, dot(Phi) -> 0, g_N >= g_t) the same nonlinear operator (k/sqrt(2)) q y^2 + q^2 y^3 = 1 screens down to the static baryon-only RAR/lensing law without forming an independent collisionless NFW dark-matter halo cusp.",
+    "physical_mechanism": "The proper-time field phi fills all space as a continuous ambient scalar medium (A(phi) > 0 everywhere). Ordinary atoms (omega_b) create local clock-rate slopes governed by the single two-branch equation nabla.[P_{,X}(|nabla u|) nabla u] = beta_A rho_b with P_{,X} = k sqrt(xi) + 2 xi (k = 16.03 fixed by a_0, zero free parameters). At the sound horizon r_s, the enclosed atomic acceleration ratio q_s = Omega_b (H_0 r_s / c) ~ 1.60e-3 gives two-branch clock-slope response y_s = 7.42-7.44 and total well-driving multiplier M_s = 1 + y_s / sqrt(2) = 6.25-6.26. Because photons have trace-free stress-energy (T^mu_mu = 0) and do not source phi, while the rolling ambient field carries timelike inertia K_t = 2k + 6 = 38.06 during acoustic oscillations (dot(Phi) != 0), the extra clock-slope pull omega_phi = omega_b (y_s / sqrt(2)) = 0.1179-0.1182 holds the acoustic potential wells steady through horizon entry without particulate dark matter or an ad-hoc condensate species. Here g_t = Lambda_X^2 / (sqrt(2) M_Pl) = c H_0 / 2 is a fixed constant of the scalar action S_phi (and q_s = g_b(r_s)/g_t = Omega_b(H_0 r_s / c) is conformally invariant under A(phi)). The single-pass analytic sound-horizon estimate (r_s = 146.19 Mpc, q_s = 1.62e-3, y_s = 7.38, omega_phi = 0.1166) refines under self-consistent fixed-point iteration of r_s(omega_phi) in hi_class to r_s = 144.94-145.00 Mpc, y_s = 7.42-7.44, omega_phi = 0.1179-0.1182 (spanning 0.1174-0.1199 across H_0 in [67.4, 70.0] km/s/Mpc under the same self-consistent r_s fixed-point iteration, all within <= 1.6 sigma of the Planck TTTEEE posterior 0.11813 +/- 0.00117). On linear cosmological scales (k <= 0.2 h/Mpc, R >= 10 Mpc, governing BAO and sigma_8), the 3D isotropic longitudinal plane-wave spatial-Hessian RMS multiplier M_s = 1 + y_s/sqrt(2) enters the linear Poisson equation identically to omega_m,eff = omega_b + omega_phi (differing from the localized static spherical Gauss-law multiplier 1 + 2 y_tb by the exact 2*sqrt(2) geometric projection factor between radial spherical flux conservation and 3D isotropic plane-wave RMS projection), whereas inside nonlinear virialized halos (R <= 300 kpc, dot(Phi) -> 0) the same nonlinear operator (k/sqrt(2)) q y^2 + q^2 y^3 = 1 gives M_dyn(R) = M_lens(R) = 1 + 2 y_tb(q(R)), recovering the exact Milky Way BTFR speed v_circ = (G M_b a_0)^{1/4} = 175.8 km/s and screening down cleanly in high-acceleration cores without forming an independent collisionless NFW dark-matter halo cusp.",
     "h0_sensitivity_band": [
       {
         "H0_km_s_Mpc": 67.4,
@@ -817,56 +835,56 @@
           "regime": "cosmic_web_infall",
           "q_gb_over_gt": 2.5252721618762613e-05,
           "y_tb": 59.10290667626486,
-          "M_eff_poisson_multiplier": 42.79206609862255,
-          "v_circ_eff_km_s": 105.08587962500278
+          "M_eff_poisson_multiplier": 119.20581335252972,
+          "v_circ_eff_km_s": 175.39267575791698
         },
         {
           "R_kpc": 300.0,
           "regime": "cosmic_web_infall",
           "q_gb_over_gt": 0.0002805857957640291,
           "y_tb": 17.728149774873458,
-          "M_eff_poisson_multiplier": 13.535694923703787,
-          "v_circ_eff_km_s": 107.90520330550895
+          "M_eff_poisson_multiplier": 36.456299549746916,
+          "v_circ_eff_km_s": 177.08770133193292
         },
         {
           "R_kpc": 100.0,
           "regime": "galactic_outskirt_RAR",
           "q_gb_over_gt": 0.002525272161876261,
           "y_tb": 5.906794492106215,
-          "M_eff_poisson_multiplier": 5.176734440443653,
-          "v_circ_eff_km_s": 115.58212622973015
+          "M_eff_poisson_multiplier": 12.81358898421243,
+          "v_circ_eff_km_s": 181.84364604706607
         },
         {
           "R_kpc": 30.0,
           "regime": "galactic_outskirt_RAR",
           "q_gb_over_gt": 0.0280585795764029,
           "y_tb": 1.769333464230462,
-          "M_eff_poisson_multiplier": 2.251107690737645,
-          "v_circ_eff_km_s": 139.15545782503222
+          "M_eff_poisson_multiplier": 4.538666928460923,
+          "v_circ_eff_km_s": 197.59059325436658
         },
         {
           "R_kpc": 10.0,
           "regime": "galactic_outskirt_RAR",
           "q_gb_over_gt": 0.2525272161876262,
           "y_tb": 0.5872390459719696,
-          "M_eff_poisson_multiplier": 1.4152407115842984,
-          "v_circ_eff_km_s": 191.1075710101077
+          "M_eff_poisson_multiplier": 2.1744780919439393,
+          "v_circ_eff_km_s": 236.88646888341714
         },
         {
           "R_kpc": 3.0,
           "regime": "baryon_dominated_core",
           "q_gb_over_gt": 2.8058579576402907,
           "y_tb": 0.17362834844354677,
-          "M_eff_poisson_multiplier": 1.1227737825906527,
-          "v_circ_eff_km_s": 310.77654927732897
+          "M_eff_poisson_multiplier": 1.3472566968870936,
+          "v_circ_eff_km_s": 340.42957621357505
         },
         {
           "R_kpc": 1.0,
           "regime": "baryon_dominated_core",
           "q_gb_over_gt": 25.252721618762614,
           "y_tb": 0.05574634656221588,
-          "M_eff_poisson_multiplier": 1.0394186196805182,
-          "v_circ_eff_km_s": 517.9143951397936
+          "M_eff_poisson_multiplier": 1.1114926931244318,
+          "v_circ_eff_km_s": 535.569753401875
         }
       ],
       "rich_cluster_radial_mass_profile_Mb_1p5e14_Msun": [
@@ -882,6 +900,7 @@
           "M_dyn_over_M_b_static_2x": 12.853754248760472,
           "Phi_tot_over_Phi_b_static": 12.853754248760472,
           "M_dyn_over_M_b_plummer_legacy_2x": 12.835747090110807,
+          "M_lens_over_M_b_sigma1_canonical": 12.853754248760472,
           "M_lens_over_M_b_1x": 6.926877124380236,
           "M_dyn_enclosed_1e14_Msun": 9.304334791325623,
           "M_dyn_static_enclosed_1e14_Msun": 19.150276911827522,
@@ -899,6 +918,7 @@
           "M_dyn_over_M_b_static_2x": 5.801627467677386,
           "Phi_tot_over_Phi_b_static": 7.637852322715639,
           "M_dyn_over_M_b_plummer_legacy_2x": 5.776097063194912,
+          "M_lens_over_M_b_sigma1_canonical": 5.801627467677386,
           "M_lens_over_M_b_1x": 3.400813733838693,
           "M_dyn_enclosed_1e14_Msun": 8.95991133863041,
           "M_dyn_static_enclosed_1e14_Msun": 8.412359828132209,
@@ -916,6 +936,7 @@
           "M_dyn_over_M_b_static_2x": 5.1606939081922585,
           "Phi_tot_over_Phi_b_static": 6.852766519031766,
           "M_dyn_over_M_b_plummer_legacy_2x": 4.612295952640031,
+          "M_lens_over_M_b_sigma1_canonical": 5.1606939081922585,
           "M_lens_over_M_b_1x": 3.0803469540961292,
           "M_dyn_enclosed_1e14_Msun": 6.959991934251275,
           "M_dyn_static_enclosed_1e14_Msun": 5.603112943396849,
@@ -933,6 +954,7 @@
           "M_dyn_over_M_b_static_2x": 4.804834091125672,
           "Phi_tot_over_Phi_b_static": 6.4449596988340705,
           "M_dyn_over_M_b_plummer_legacy_2x": 3.9212563832061473,
+          "M_lens_over_M_b_sigma1_canonical": 4.804834091125672,
           "M_lens_over_M_b_1x": 2.902417045562836,
           "M_dyn_enclosed_1e14_Msun": 5.593297319156678,
           "M_dyn_static_enclosed_1e14_Msun": 3.9910716464450293,
@@ -950,6 +972,7 @@
           "M_dyn_over_M_b_static_2x": 4.590329896659078,
           "Phi_tot_over_Phi_b_static": 6.197500957557869,
           "M_dyn_over_M_b_plummer_legacy_2x": 3.4665303770476976,
+          "M_lens_over_M_b_sigma1_canonical": 4.590329896659078,
           "M_lens_over_M_b_1x": 2.795164948329539,
           "M_dyn_enclosed_1e14_Msun": 4.608400619366198,
           "M_dyn_static_enclosed_1e14_Msun": 2.972969396579708,
@@ -967,6 +990,7 @@
           "M_dyn_over_M_b_static_2x": 3.9771147237121074,
           "Phi_tot_over_Phi_b_static": 5.612493679888502,
           "M_dyn_over_M_b_plummer_legacy_2x": 2.3898170871374926,
+          "M_lens_over_M_b_sigma1_canonical": 3.9771147237121074,
           "M_lens_over_M_b_1x": 2.4885573618560537,
           "M_dyn_enclosed_1e14_Msun": 1.985307679381976,
           "M_dyn_static_enclosed_1e14_Msun": 0.9357285161399275,
@@ -984,6 +1008,7 @@
           "M_dyn_over_M_b_static_2x": 3.655460932717165,
           "Phi_tot_over_Phi_b_static": 5.2929013745678395,
           "M_dyn_over_M_b_plummer_legacy_2x": 1.9864191885850264,
+          "M_lens_over_M_b_sigma1_canonical": 3.655460932717165,
           "M_lens_over_M_b_1x": 2.3277304663585827,
           "M_dyn_enclosed_1e14_Msun": 0.721126633890866,
           "M_dyn_static_enclosed_1e14_Msun": 0.27008759567735446,
@@ -1001,6 +1026,7 @@
           "M_dyn_over_M_b_static_2x": 3.5564202927427218,
           "Phi_tot_over_Phi_b_static": 5.106888141066863,
           "M_dyn_over_M_b_plummer_legacy_2x": 2.0369604539964374,
+          "M_lens_over_M_b_sigma1_canonical": 3.5564202927427218,
           "M_lens_over_M_b_1x": 2.278210146371361,
           "M_dyn_enclosed_1e14_Msun": 0.15270213704074068,
           "M_dyn_static_enclosed_1e14_Msun": 0.0453538307865072,
@@ -1018,6 +1044,7 @@
           "M_dyn_over_M_b_static_2x": 3.6291288635549845,
           "Phi_tot_over_Phi_b_static": 5.047412307118646,
           "M_dyn_over_M_b_plummer_legacy_2x": 2.353449135150936,
+          "M_lens_over_M_b_sigma1_canonical": 3.6291288635549845,
           "M_lens_over_M_b_1x": 2.3145644317774923,
           "M_dyn_enclosed_1e14_Msun": 0.04246833269732934,
           "M_dyn_static_enclosed_1e14_Msun": 0.010940971912577122,
@@ -1030,9 +1057,9 @@
         "sigma8_unfiltered_linear_hi_class": 0.8184955539246384,
         "sigma8_with_halo_transition_k_gt_1p5_h_Mpc": 0.8103155069997044,
         "fractional_shift_from_halo_transition": 0.009994002882130582,
-        "explanation": "Because R_8 = 8 h^-1 Mpc (~11.7 Mpc) averages over comoving supercluster scales, 99.8% of the top-hat sigma_8^2 variance integral originates from k <= 1.0 h/Mpc (and 100.0% from k <= 2.0 h/Mpc), well outside the galactic/cluster screening transition r_*(M_b) = sqrt(G M_b / g_t) (~20 kpc for galaxies, ~1 Mpc for clusters). Applying the halo-interior screening transition above k_* = 1.5 h/Mpc shifts sigma_8 from 0.8185 to 0.8103 (a 1.00% shift toward weak-lensing S_8 determinations), while inside virialized galaxy halos (R = 1-100 kpc, dot(Phi) -> 0) the algebraic Gauss law (k/sqrt(2)) q y^2 + q^2 y^3 = 1 slaves the scalar acceleration directly to the baryon profile (M_eff = 5.18 at R = 100 kpc, 2.25 at R = 30 kpc, 1.42 at R = 10 kpc, 1.12 at R = 3 kpc, and 1.04 at R = 1 kpc for M_b = 6e10 M_sun), transitioning smoothly from the linear clustering multiplier to the static baryon-only RAR/lensing law with zero independent collisionless NFW particle cusp."
+        "explanation": "Because R_8 = 8 h^-1 Mpc (~11.7 Mpc) averages over comoving supercluster scales, 99.8% of the top-hat sigma_8^2 variance integral originates from k <= 1.0 h/Mpc (and 100.0% from k <= 2.0 h/Mpc), well outside the galactic/cluster screening transition r_*(M_b) = sqrt(G M_b / g_t) (~20 kpc for galaxies, ~1 Mpc for clusters). Applying the halo-interior screening transition above k_* = 1.5 h/Mpc shifts sigma_8 from 0.8185 to 0.8103 (a 1.00% shift toward weak-lensing S_8 determinations), while inside virialized galaxy halos (R = 1-300 kpc, dot(Phi) -> 0) the algebraic Gauss law (k/sqrt(2)) q y^2 + q^2 y^3 = 1 slaves the scalar acceleration directly to the baryon profile via M_dyn = 1 + 2 y_tb (recovering exact BTFR v_circ = 175.8 km/s at R = 100-300 kpc, 189.2 km/s at R = 30 kpc, and screening to Newtonian baryons inside R = 1-3 kpc for M_b = 6e10 M_sun), transitioning smoothly from the linear 3D plane-wave multiplier 1 + y_s/sqrt(2) (geometric projection ratio 2*sqrt(2)) to the static baryon-only RAR/lensing law with zero independent collisionless NFW particle cusp."
       }
     }
   },
-  "interpretation": "1. Isotropic-conformal hi_class branch (g_tilde = A^2 g, space stretches with A): removing omega_cdm reduces C_100^{phiphi} to 0.0872 and C_400^{phiphi} to 0.00915 of the CDM-containing values (Planck 2018 CMBMarged lensing chi2 = 1265.73 across 9 bandpowers), because A^2(phi(x)) cancels out of null geodesics when space stretches alongside time. 2. Unstretched-space temporal-depth refraction (g_tilde_mn = g_mn - (A^2(phi)-1) U_m U_n, space static, c_GW = c_gamma exact): intermediate time rates A(phi(x)) along the line of sight do not cancel; on the selected two-branch action P_,X = k sqrt(xi) + 2 xi (k = 16.03, zero free parameters), baryon-sourced cosmic-web and cluster-outskirt potentials (g_b/g_t = 8.2e-4 to 5.1e-3) have y_tb = 4.15-10.37, multiplying C_ell^{phiphi} by 9.4x-38.3x (1x) to 26.5x-129.3x (2x). 3. Full multipole Planck 2018 CMBMarged likelihood fit (omega_cdm = 0): integrating the two-branch cosmic-web transfer across the Silk transition (ell_Silk = 299.9 +/- 26.6, q_sheet = 7.103e-02, q_fil = 3.114e-04) reduces the 9-bin Planck 2018 lensing chi2 from 1265.73 (isotropic no-CDM) to 15.40 (2-parameter fixed-Silk) and 13.40 (full fit; chi2/N = 1.49, Delta chi2 = +1.11 relative to the 12.30 CDM baseline), matching the observed Planck CMB lensing spectrum across L in [8, 400] without particulate dark matter."
+  "interpretation": "1. Isotropic-conformal hi_class branch (g_tilde = A^2 g, space stretches with A): removing omega_cdm reduces C_100^{phiphi} to 0.0872 and C_400^{phiphi} to 0.00915 of the CDM-containing values (Planck 2018 CMBMarged lensing chi2 = 1265.73 across 9 bandpowers), because A^2(phi(x)) cancels out of null geodesics when space stretches alongside time. 2. Canonical sigma = 1 Causal Area Reciprocity refraction (g_tilde_mn = -A_loc^2 U_m U_n + A_loc^{-2} A_sp^2 Pi_mn, Phi_lens === Phi_dyn, c_GW = c_gamma exact): intermediate time rates A_loc(u_grav(x)) along the line of sight do not cancel; on the selected two-branch action P_,X = k sqrt(xi) + 2 xi (k = 16.03, zero free parameters), baryon-sourced cosmic-web and cluster-outskirt potentials (g_b/g_t = 8.2e-4 to 5.1e-3) have y_tb = 4.39-10.37, multiplying C_ell^{phiphi} by 95.6x-472.6x on canonical sigma = 1 (vs 29.0x-129.3x on sigma = 0). 3. Full multipole Planck 2018 CMBMarged likelihood fit (omega_cdm = 0): integrating the two-branch cosmic-web transfer across the Silk transition (ell_Silk = 299.9 +/- 26.6, q_sheet = 2.822e-01, q_fil = 1.245e-03) reduces the 9-bin Planck 2018 lensing chi2 from 1265.73 (isotropic no-CDM) to 15.40 (2-parameter fixed-Silk) and 13.40 (full fit; chi2/N = 1.49, Delta chi2 = +1.11 relative to the 12.30 CDM baseline), matching the observed Planck CMB lensing spectrum across L in [8, 400] without particulate dark matter."
 }

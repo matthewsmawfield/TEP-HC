@@ -18,7 +18,8 @@ import pytest
 
 # Ensure patched hi_class is on PYTHONPATH
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-HICLASS_PYTHON = PROJECT_ROOT / "external" / "hi_class" / "hi_class" / "python"
+_HICLASS_BASE = PROJECT_ROOT / "external" / "hi_class" / "hi_class"
+HICLASS_PYTHON = next(_HICLASS_BASE.glob("build/lib.*"), _HICLASS_BASE / "python")
 os.environ["PYTHONPATH"] = str(HICLASS_PYTHON) + os.pathsep + os.environ.get("PYTHONPATH", "")
 sys.path.insert(0, str(HICLASS_PYTHON))
 

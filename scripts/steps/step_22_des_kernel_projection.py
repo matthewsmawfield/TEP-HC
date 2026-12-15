@@ -48,9 +48,10 @@ H0 = 67.36
 H = H0 / 100.0
 OMEGA_M = (0.022383 + 0.120011) / H ** 2
 
-# DES-Y3-like source distribution and published external values
+# DES-Y3/Y6-like source distribution and published external values
 Z0_SRC = 0.5          # combined-source characteristic redshift
 DES_Y3_S8 = (0.776, 0.017)      # Abbott et al. DES Y3 3x2pt
+DES_Y6_S8 = (0.789, 0.012)      # DES Collaboration 2026 DES Y6 3x2pt, arXiv:2601.14559
 KIDS_S8 = (0.759, 0.021)        # Asgari et al. KiDS-1000
 
 R8 = 8.0  # Mpc/h top-hat radius
@@ -192,7 +193,7 @@ def main():
     comp = {}
     tep = proj["tep_pert_post"]["S8_kernel_projected"]
     lcdm = proj["lcdm_post"]["S8_kernel_projected"]
-    for name, (val, err) in [("DES-Y3", DES_Y3_S8), ("KiDS-1000", KIDS_S8)]:
+    for name, (val, err) in [("DES-Y3", DES_Y3_S8), ("DES-Y6", DES_Y6_S8), ("KiDS-1000", KIDS_S8)]:
         comp[name] = {
             "external_S8": val, "external_err": err,
             "TEP_kernel_projected": tep,
@@ -200,7 +201,11 @@ def main():
             "TEP_gap_sigma_at_mc_posterior": None,  # filled below
             "LCDM_gap_at_fixed_cosmology": None,
             "directly_comparable": False,
-            "external_analysis": "DES Y3 3x2pt" if name == "DES-Y3" else "KiDS-1000 cosmic shear",
+            "external_analysis": (
+                "DES Y3 3x2pt" if name == "DES-Y3"
+                else "DES Y6 3x2pt (arXiv:2601.14559)" if name == "DES-Y6"
+                else "KiDS-1000 cosmic shear"
+            ),
             "reason": "Published S8 uses sigma8(z=0); this kernel average is a different statistic.",
         }
     out["external_comparison"] = comp

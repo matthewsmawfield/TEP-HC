@@ -1,18 +1,18 @@
-<h2>2. Theoretical Architecture: The EFT Mapping</h2>
+<h2>2. Theoretical Architecture: Chronometric Acoustics and Solver Dictionary</h2>
 
 <h3>2.1 The Bi-Metric Action</h3>
 
-<p>The TEP framework posits that matter couples to a causal matter metric $\tilde{g}_{\mu\nu}$ related to the Einstein-frame metric $g_{\mu\nu}$ via a controlled conformal–disformal transformation (Paper 0, §2.2, Step 80):</p>
+<p>Matter clocks, rulers, and electromagnetic fields couple universally to the canonical reciprocal matter metric (Paper 0, §2.2):</p>
 
 <div class="equation">
 \begin{equation} \label{eq:3_theory_01}
-\tilde{g}_{\mu\nu} = -A_{\rm loc}^2\bigl(u_{\rm grav}(\mathbf x)\bigr)\,U_\mu U_\nu + A_{\rm sp}^2\bigl(u_{\rm drift}(t,\mathbf x)\bigr)\,\Pi_{\mu\nu} + B(\phi)\,\Pi_\mu^\alpha\Pi_\nu^\beta \nabla_\alpha\phi \nabla_\beta\phi,
+\tilde{g}_{\mu\nu} = -A_{\rm loc}^2\bigl(u_{\rm grav}(\mathbf x)\bigr)\,U_\mu U_\nu + A_{\rm loc}^{-2}\bigl(u_{\rm grav}(\mathbf x)\bigr)\,A_{\rm sp}^2\bigl(u_{\rm drift}(t,\mathbf x)\bigr)\,\Pi_{\mu\nu} + B_{\rm eff}(\phi,X)\,\bigl[\nabla_\mu\phi\nabla_\nu\phi - (U\cdot\nabla\phi)^2 U_\mu U_\nu\bigr],
 \end{equation}
 </div>
 
-<p>with $(3+1)$ ADM line element $d\tilde s^2=-N_{\rm TEP}^2(\mathbf x)c^2dt^2+A_{\rm sp}^2(t,\mathbf x)\gamma_{ij}(\mathbf x)dx^i dx^j$ along the unit cosmic temporal flow $U_\mu\equiv-\nabla_\mu\bar\phi/\sqrt{2\bar X}$ ($g^{\mu\nu}U_\mu U_\nu=-1$, orthogonal spatial projector $\Pi_{\mu\nu}=g_{\mu\nu}+U_\mu U_\nu$), reducing in the homogeneous conformal shorthand to $\tilde{g}_{\mu\nu} = A^2(\phi) g_{\mu\nu} + B(\phi) \nabla_\mu\phi \nabla_\nu\phi$, where:</p>
+<p>with background ADM line element (for vanishing spatial gradient or $B_{\rm eff}=0$) $d\tilde s^2=-N_{\rm TEP}^2(\mathbf x)c^2dt^2+A_{\rm loc}^{-2}(u_{\rm grav}(\mathbf x))A_{\rm sp}^2(t,\mathbf x)\gamma_{ij}(\mathbf x)dx^i dx^j$ along the native non-propagating temporal-synchrony flow $U_\mu\equiv-\nabla_\mu\theta/\sqrt{-(\nabla\theta)^2}$ ($g^{\mu\nu}U_\mu U_\nu=-1$, orthogonal spatial projector $\Pi_{\mu\nu}=g_{\mu\nu}+U_\mu U_\nu$; Paper 0, §2.2), where the compact disformal bracket equals $\Pi_\mu{}^\alpha\Pi_\nu{}^\beta\nabla_\alpha\phi\nabla_\beta\phi - 2(U\cdot\nabla\phi)U_{(\mu}\Pi_{\nu)}{}^\alpha\nabla_\alpha\phi$ identically and the homogeneous conformal subclass is written $\tilde{g}_{\mu\nu} = A^2(\phi) g_{\mu\nu} + B_{\rm eff}(\phi,X) \nabla_\mu\phi \nabla_\nu\phi$, where:</p>
 <ul>
-    <li>$A(\phi) = \exp(\beta_A\phi/M_{\rm Pl})$ is the universal conformal factor, with $\beta_A = -1.0$ (the locked lab-scale convention used across the TEP corpus; under the canonical unified metric at fixed cosmic epoch $A_{\rm sp}(t_0)=1$, the PPN gravitational slip is $\gamma_{\rm PPN}-1=-2\beta_A^2 S_\Sigma^{(\odot)}/(1+2\beta_A^2 S_\Sigma^{(\odot)})&lt;0$, requiring $S_\Sigma^{(\odot)}\lesssim 1.15\times10^{-5}$ from Cassini's $|\gamma_{\rm PPN}-1|&lt;2.3\times10^{-5}$ [$5.8\times10^{-6}$ on the isotropic benchmark], and satisfied on the selected two-branch solar solution at $1.6\,R_\odot$ with $y_{\rm tb}=2.16\times10^{-8}$ and $|\gamma_{\rm PPN}-1|=4.32\times10^{-8}\ll2.3\times10^{-5}$)</li>
+    <li>$A(\phi) = \exp(\beta_A\phi/M_{\rm Pl})$ is the universal conformal factor, with $\beta_A = -1.0$ (the locked lab-scale convention used across the TEP corpus; under the canonical $\sigma=1$ reciprocal metric at fixed cosmic epoch $A_{\rm sp}(t_0)=1$, linear PPN slip vanishes identically, $\gamma_{\rm PPN}-1\equiv 0$ at $B=0$, while even on the $\sigma=0$ lapse-only diagnostic $\gamma_{\rm PPN}-1=-2\beta_A^2 S_\Sigma^{(\odot)}/(1+2\beta_A^2 S_\Sigma^{(\odot)})$ the selected two-branch solar solution at $1.6\,R_\odot$ gives $y_{\rm tb}=2.16\times10^{-8}$ and $|\gamma_{\rm PPN}-1|=4.32\times10^{-8}\ll2.3\times10^{-5}$)</li>
     <li>$B(\phi)$ controls disformal deformation of the causal structure</li>
     <li>$\phi$ is the dynamical proper-time field</li>
 </ul>

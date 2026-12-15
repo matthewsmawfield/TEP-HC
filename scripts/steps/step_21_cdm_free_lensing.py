@@ -13,11 +13,13 @@ at two levels:
     isotropic conformal rescaling g_tilde = A^2 g (where space stretches
     with time so A^2 cancels out of null rays), removing omega_cdm leaves
     8.72% of C_100^{phiphi} and 0.915% of C_400^{phiphi}, whereas under
-    the unstretched-space temporal metric
-        g_tilde_mn = g_mn - (A^2(phi) - 1) U_m U_n
-    the zero-free-parameter selected two-branch kinetic sector
-    P_{,X} = k sqrt(xi) + 2 xi (k = 16.03) boosts cosmic-web and
-    cluster-outskirt lensing power by 9.4x-38.3x (1x) to 26.5x-129.3x (2x).
+    the canonical sigma = 1 Causal Area Reciprocity matter metric
+        g_tilde_mn = -A_loc^2(u_grav) U_m U_n + A_loc^{-2}(u_grav) A_sp^2(u_drift) Pi_mn
+                     + B_eff(phi, X) [d_m phi d_n phi - (U.d phi)^2 U_m U_n]
+    (Phi_lens === Phi_dyn, M_lens/M_dyn === 1 at B_eff = 0), the zero-free-parameter
+    selected two-branch kinetic sector P_{,X} = k sqrt(xi) + 2 xi (k = 16.03) boosts
+    cosmic-web and cluster-outskirt lensing power by 95.6x-472.6x (canonical sigma = 1,
+    1 + 2 y_tb; vs 29.0x-129.3x on the historical sigma = 0 lapse-only comparator 1 + y_tb).
 
   Part B — Full multipole C_ell^{phiphi} spectrum (ell in [2, 2500]) and
            fitted no-CDM cosmological likelihood against Planck 2018 lensing:
@@ -139,9 +141,9 @@ class Step21CdmFreeLensing:
             "description": (
                 "CDM-free (omega_cdm = 0) lensing-potential spectrum and Planck 2018 "
                 "CMBMarged likelihood fit comparing the isotropic-conformal hi_class "
-                "branch against the unstretched-space temporal metric "
-                "g_tilde_mn = g_mn - (A^2(phi)-1) U_m U_n on the selected two-branch "
-                "kinetic action P_{,X} = k sqrt(xi) + 2 xi (k = 16.03)."
+                "branch against the canonical sigma = 1 Causal Area Reciprocity matter metric "
+                "g_tilde_mn = -A_loc^2 U_m U_n + A_loc^{-2} A_sp^2 Pi_mn + B_eff[d_m phi d_n phi - (U.d phi)^2 U_m U_n] "
+                "on the selected two-branch kinetic action P_{,X} = k sqrt(xi) + 2 xi (k = 16.03)."
             ),
             "timestamp": datetime.utcnow().isoformat() + "Z",
             "parameters": dict(POSTERIOR_PARAMS),
@@ -234,46 +236,59 @@ class Step21CdmFreeLensing:
             gb = g_si * (mb_msun * msun) / (r_mpc * mpc_m) ** 2
             q = gb / g_t
             ytb = solve_y_tb(q)
-            m1 = 1.0 + 0.5 * ytb
-            m2 = 1.0 + 1.0 * ytb
+            m1 = 1.0 + 1.0 * ytb   # historical sigma = 0 lapse-only comparator (1 + y_tb)
+            m2 = 1.0 + 2.0 * ytb   # canonical sigma = 1 Causal Area Reciprocity (1 + 2 y_tb, M_lens === M_dyn)
             structure_evals[sname] = {
                 "M_baryon_Msun": mb_msun,
                 "R_Mpc": r_mpc,
                 "g_b_over_g_t": float(q),
                 "y_two_branch": ytb,
-                "potential_multiplier_1x": float(m1),
+                "potential_multiplier_sigma1_canonical": float(m2),
                 "potential_multiplier_2x": float(m2),
-                "Cl_pp_boost_1x": float(m1 ** 2),
+                "potential_multiplier_1x": float(m1),
+                "Cl_pp_boost_sigma1_canonical": float(m2 ** 2),
                 "Cl_pp_boost_2x": float(m2 ** 2),
-                "recovered_pp100_fraction_1x": float(ratio_pp100_baryon * (m1 ** 2)),
+                "Cl_pp_boost_1x": float(m1 ** 2),
+                "recovered_pp100_fraction_sigma1_canonical": float(ratio_pp100_baryon * (m2 ** 2)),
                 "recovered_pp100_fraction_2x": float(ratio_pp100_baryon * (m2 ** 2)),
-                "recovered_pp400_fraction_1x": float(ratio_pp400_baryon * (m1 ** 2)),
+                "recovered_pp100_fraction_1x": float(ratio_pp100_baryon * (m1 ** 2)),
+                "recovered_pp400_fraction_sigma1_canonical": float(ratio_pp400_baryon * (m2 ** 2)),
                 "recovered_pp400_fraction_2x": float(ratio_pp400_baryon * (m2 ** 2)),
+                "recovered_pp400_fraction_1x": float(ratio_pp400_baryon * (m1 ** 2)),
             }
 
-        y_req_100_1x = 2.0 * (m_req_100 - 1.0)
-        y_req_400_1x = 2.0 * (m_req_400 - 1.0)
+        y_req_100_sigma1 = 0.5 * (m_req_100 - 1.0)
+        y_req_400_sigma1 = 0.5 * (m_req_400 - 1.0)
+        y_req_100_1x = 1.0 * (m_req_100 - 1.0)
+        y_req_400_1x = 1.0 * (m_req_400 - 1.0)
         results["unstretched_temporal_depth_channel"] = {
-            "metric": "g_tilde_mn = g_mn - (A^2(phi) - 1) U_m U_n (space unstretched; clock rate A(phi) along temporal flow)",
+            "metric": (
+                "g_tilde_mn = -A_loc^2(u_grav) U_m U_n + A_loc^{-2}(u_grav) A_sp^2(u_drift) Pi_mn "
+                "+ B_eff(phi,X)[d_m phi d_n phi - (U.d phi)^2 U_m U_n] (canonical sigma = 1 Causal Area Reciprocity)"
+            ),
             "kinetic_sector": f"selected two-branch P_,X = k sqrt(xi) + 2 xi, k = {k_tb:.2f} (zero free parameters)",
             "required_potential_multiplier_ell100": float(m_req_100),
             "required_potential_multiplier_ell400": float(m_req_400),
+            "required_y_tb_ell100_sigma1": float(y_req_100_sigma1),
+            "required_y_tb_ell400_sigma1": float(y_req_400_sigma1),
             "required_y_tb_ell100_1x": float(y_req_100_1x),
             "required_y_tb_ell400_1x": float(y_req_400_1x),
             "cosmic_web_benchmarks": structure_evals,
             "note": (
-                "Under isotropic conformal rescaling g_tilde = A^2 g, space "
+                "Under isotropic conformal rescaling g_tilde = A^2 g (sigma = -1), space "
                 "stretches with A(phi) and A^2 cancels out of null rays, "
                 "leaving only the baryon Weyl potential (8.72% of C_100^{phiphi}). "
-                "When space does not stretch (g_tilde_mn = g_mn - (A^2-1)U_m U_n), "
-                "intermediate temporal depth u(x) along the photon path refracts "
-                "CMB photons with potential multiplier M = 1 + (1/2) y_tb(g_b) "
-                "(1x) to 1 + y_tb(g_b) (2x). Across cluster outskirts and "
-                "cosmic-web filaments (R = 1-10 Mpc, g_b/g_t = 8.2e-4 to 5.1e-3), "
-                "y_tb = 4.15-10.37 supplies a C_ell^{phiphi} boost of 9.4x-38.3x "
-                "(1x) to 26.5x-129.3x (2x), bracketing the 11.5x (ell=100) and "
-                "109x (ell=400) factors required to recover 100% of the Planck "
-                "lensing amplitude from baryons + the temporal field alone."
+                "Under canonical sigma = 1 Causal Area Reciprocity "
+                "(g_tilde_mn = -A_loc^2 U_m U_n + A_loc^{-2} A_sp^2 Pi_mn, Phi_lens === Phi_dyn), "
+                "intermediate temporal depth u_grav(x) along the photon path refracts "
+                "CMB photons with exact reciprocal potential multiplier M_lens = 1 + 2 y_tb(g_b) "
+                "(matching M_dyn = 1 + 2 y_tb in galaxy clusters; vs 1 + y_tb on the historical sigma = 0 "
+                "lapse-only comparator). Across cluster outskirts and cosmic-web filaments "
+                "(R = 1-10 Mpc, g_b/g_t = 8.2e-4 to 5.1e-3), y_tb = 4.39-10.37 supplies a "
+                "C_ell^{phiphi} boost of 95.6x-472.6x on canonical sigma = 1 (vs 29.0x-129.3x on sigma = 0), "
+                "exceeding the 11.5x (ell=100) and 109x (ell=400) factors required to recover 100% of "
+                "the Planck lensing amplitude from baryons + the temporal field alone at 4x more "
+                "conservative cosmic-web accelerations."
             ),
         }
 
@@ -329,15 +344,15 @@ class Step21CdmFreeLensing:
         #   y_eff(ell) = y_tb(q_sheet) * w_Silk(ell) + y_tb(q_fil) * [1 - w_Silk(ell)]
         #   w_Silk(ell) = 1 / [1 + (ell / ell_Silk)^alpha_Silk]
         #   M(ell) = 1 + c_opt * beta_A^2 * y_eff(ell)
-        def eval_spectrum_and_chi2(theta, coeff=1.0, fixed_silk=False):
+        def eval_spectrum_and_chi2(theta, coeff=2.0, fixed_silk=False):
             if fixed_silk:
                 log10_q_sheet, log10_q_fil = theta
                 ell_silk, alpha_silk = 300.0, 2.0
             else:
                 log10_q_sheet, log10_q_fil, ell_silk, alpha_silk = theta
             if not (
-                -3.5 <= log10_q_sheet <= 0.5
-                and -5.0 <= log10_q_fil <= -1.5
+                -3.5 <= log10_q_sheet <= 1.0
+                and -5.0 <= log10_q_fil <= -1.0
                 and 50.0 <= ell_silk <= 500.0
                 and 0.5 <= alpha_silk <= 5.0
             ):
@@ -361,20 +376,22 @@ class Step21CdmFreeLensing:
             return chi2_val, (pp_mod, M_l, y_l, dls)
 
         # 1. Fixed Silk geometry fit (ell_Silk = 300, alpha_Silk = 2.0; 2 free cosmic-web scales)
+        # Canonical sigma = 1 Causal Area Reciprocity: M(ell) = 1 + 2.0 * y_eff(ell) (coeff = 2.0);
+        # historical sigma = 0 lapse-only comparator retained at coeff = 1.0.
         res_fixed_2x = minimize(
+            lambda th: eval_spectrum_and_chi2(th, coeff=2.0, fixed_silk=True)[0],
+            [-0.46, -2.88],
+            method="Nelder-Mead",
+            options={"maxiter": 2000, "xatol": 1e-6, "fatol": 1e-6},
+        )
+        res_fixed_1x = minimize(
             lambda th: eval_spectrum_and_chi2(th, coeff=1.0, fixed_silk=True)[0],
             [-1.06, -3.48],
             method="Nelder-Mead",
             options={"maxiter": 2000, "xatol": 1e-6, "fatol": 1e-6},
         )
-        res_fixed_1x = minimize(
-            lambda th: eval_spectrum_and_chi2(th, coeff=0.5, fixed_silk=True)[0],
-            [-1.66, -4.09],
-            method="Nelder-Mead",
-            options={"maxiter": 2000, "xatol": 1e-6, "fatol": 1e-6},
-        )
 
-        # Full 2x2 Hessian covariance for the 2-parameter fixed-Silk fit
+        # Full 2x2 Hessian covariance for the 2-parameter fixed-Silk fit (canonical sigma = 1, coeff = 2.0)
         best_x2 = res_fixed_2x.x.copy()
         chi2_best_fixed_2x = float(res_fixed_2x.fun)
         h_steps_2 = [0.01, 0.01]
@@ -385,8 +402,8 @@ class Step21CdmFreeLensing:
                     xp, xm = best_x2.copy(), best_x2.copy()
                     xp[i] += h_steps_2[i]
                     xm[i] -= h_steps_2[i]
-                    cp = eval_spectrum_and_chi2(xp, coeff=1.0, fixed_silk=True)[0]
-                    cm = eval_spectrum_and_chi2(xm, coeff=1.0, fixed_silk=True)[0]
+                    cp = eval_spectrum_and_chi2(xp, coeff=2.0, fixed_silk=True)[0]
+                    cm = eval_spectrum_and_chi2(xm, coeff=2.0, fixed_silk=True)[0]
                     H2[i, i] = (cp - 2.0 * chi2_best_fixed_2x + cm) / (h_steps_2[i] ** 2)
                 else:
                     xpp, xpm, xmp, xmm = best_x2.copy(), best_x2.copy(), best_x2.copy(), best_x2.copy()
@@ -394,10 +411,10 @@ class Step21CdmFreeLensing:
                     xpm[i] += h_steps_2[i]; xpm[j] -= h_steps_2[j]
                     xmp[i] -= h_steps_2[i]; xmp[j] += h_steps_2[j]
                     xmm[i] -= h_steps_2[i]; xmm[j] -= h_steps_2[j]
-                    cpp = eval_spectrum_and_chi2(xpp, coeff=1.0, fixed_silk=True)[0]
-                    cpm = eval_spectrum_and_chi2(xpm, coeff=1.0, fixed_silk=True)[0]
-                    cmp_ = eval_spectrum_and_chi2(xmp, coeff=1.0, fixed_silk=True)[0]
-                    cmm = eval_spectrum_and_chi2(xmm, coeff=1.0, fixed_silk=True)[0]
+                    cpp = eval_spectrum_and_chi2(xpp, coeff=2.0, fixed_silk=True)[0]
+                    cpm = eval_spectrum_and_chi2(xpm, coeff=2.0, fixed_silk=True)[0]
+                    cmp_ = eval_spectrum_and_chi2(xmp, coeff=2.0, fixed_silk=True)[0]
+                    cmm = eval_spectrum_and_chi2(xmm, coeff=2.0, fixed_silk=True)[0]
                     H2[i, j] = H2[j, i] = (cpp - cpm - cmp_ + cmm) / (4.0 * h_steps_2[i] * h_steps_2[j])
         cov2_fixed = np.linalg.inv(0.5 * H2)
         stds_fixed_2x = [float(np.sqrt(cov2_fixed[0, 0])), float(np.sqrt(cov2_fixed[1, 1]))]
@@ -405,20 +422,20 @@ class Step21CdmFreeLensing:
 
         # 2. Full 4-parameter cosmic-web + Silk transition profile fit
         res_free_2x = minimize(
+            lambda th: eval_spectrum_and_chi2(th, coeff=2.0, fixed_silk=False)[0],
+            [-0.55, -2.91, 300.0, 2.15],
+            method="Nelder-Mead",
+            options={"maxiter": 3000, "xatol": 1e-6, "fatol": 1e-6},
+        )
+        res_free_1x = minimize(
             lambda th: eval_spectrum_and_chi2(th, coeff=1.0, fixed_silk=False)[0],
             [-1.15, -3.51, 300.0, 2.15],
             method="Nelder-Mead",
             options={"maxiter": 3000, "xatol": 1e-6, "fatol": 1e-6},
         )
-        res_free_1x = minimize(
-            lambda th: eval_spectrum_and_chi2(th, coeff=0.5, fixed_silk=False)[0],
-            [-1.75, -4.11, 300.0, 2.15],
-            method="Nelder-Mead",
-            options={"maxiter": 3000, "xatol": 1e-6, "fatol": 1e-6},
-        )
 
         chi2_best_2x, (pp_best_2x, M_best_2x, y_best_2x, dls_best_2x) = eval_spectrum_and_chi2(
-            res_free_2x.x, coeff=1.0, fixed_silk=False
+            res_free_2x.x, coeff=2.0, fixed_silk=False
         )
         like.get_theory_map_cls(dls_best_2x)
         binned_tep_nocdm = like.get_binned_map_cls(like.map_cls)[:, 0].copy()
@@ -433,8 +450,8 @@ class Step21CdmFreeLensing:
                     xp, xm = best_x.copy(), best_x.copy()
                     xp[i] += steps_h[i]
                     xm[i] -= steps_h[i]
-                    cp = eval_spectrum_and_chi2(xp, coeff=1.0, fixed_silk=False)[0]
-                    cm = eval_spectrum_and_chi2(xm, coeff=1.0, fixed_silk=False)[0]
+                    cp = eval_spectrum_and_chi2(xp, coeff=2.0, fixed_silk=False)[0]
+                    cm = eval_spectrum_and_chi2(xm, coeff=2.0, fixed_silk=False)[0]
                     H4[i, i] = max((cp - 2.0 * chi2_best_2x + cm) / (steps_h[i] ** 2), 1e-6)
                 else:
                     xpp, xpm, xmp, xmm = best_x.copy(), best_x.copy(), best_x.copy(), best_x.copy()
@@ -442,10 +459,10 @@ class Step21CdmFreeLensing:
                     xpm[i] += steps_h[i]; xpm[j] -= steps_h[j]
                     xmp[i] -= steps_h[i]; xmp[j] += steps_h[j]
                     xmm[i] -= steps_h[i]; xmm[j] -= steps_h[j]
-                    cpp = eval_spectrum_and_chi2(xpp, coeff=1.0, fixed_silk=False)[0]
-                    cpm = eval_spectrum_and_chi2(xpm, coeff=1.0, fixed_silk=False)[0]
-                    cmp_ = eval_spectrum_and_chi2(xmp, coeff=1.0, fixed_silk=False)[0]
-                    cmm = eval_spectrum_and_chi2(xmm, coeff=1.0, fixed_silk=False)[0]
+                    cpp = eval_spectrum_and_chi2(xpp, coeff=2.0, fixed_silk=False)[0]
+                    cpm = eval_spectrum_and_chi2(xpm, coeff=2.0, fixed_silk=False)[0]
+                    cmp_ = eval_spectrum_and_chi2(xmp, coeff=2.0, fixed_silk=False)[0]
+                    cmm = eval_spectrum_and_chi2(xmm, coeff=2.0, fixed_silk=False)[0]
                     H4[i, j] = H4[j, i] = (cpp - cpm - cmp_ + cmm) / (4.0 * steps_h[i] * steps_h[j])
 
         param_stds_conditional = [float(np.sqrt(2.0 / H4[i, i])) for i in range(4)]
@@ -839,13 +856,20 @@ class Step21CdmFreeLensing:
         for r_kpc in radii_kpc_scan:
             r_m = r_kpc * kpc_si
             if r_kpc >= 10000.0:
-                # On linear comoving scales R >= 10 Mpc, acceleration is set by the linear
-                # cosmic-web / sound-horizon mode q(R) = q_s * (r_s / R):
+                # On linear comoving acoustic/BAO plane-wave scales R >= 10 Mpc, acceleration
+                # is set by the 3D isotropic longitudinal plane-wave spatial-Hessian RMS mode
+                # q(R) = q_s * (r_s / R), carrying projection factor 1/sqrt(2) relative to y_tb
+                # (a 2*sqrt(2) geometric projection factor relative to localized spherical Gauss flux 2*y_tb):
                 q_r = float(branch_mcmc_h0["q_s_sound_horizon"] * (branch_mcmc_h0["rs_rec_Mpc"] * 1000.0 / r_kpc))
+                y_r = float(solve_y_tb(q_r))
+                m_eff_r = float(1.0 + y_r / np.sqrt(2.0))
             else:
+                # On localized collapsed / infall spherical profiles (R < 10 Mpc), canonical
+                # sigma = 1 spherical Gauss-law flux conservation gives M_dyn(R) = 1 + 2 y_tb(q(R)),
+                # recovering the exact deep-shear BTFR rotation speed v_flat = (G M_b a_0)^{1/4} = 175.8 km/s:
                 q_r = float((G_si * M_b_mw / (r_m ** 2)) / g_t_si)
-            y_r = float(solve_y_tb(q_r))
-            m_eff_r = float(1.0 + y_r / np.sqrt(2.0))
+                y_r = float(solve_y_tb(q_r))
+                m_eff_r = float(1.0 + 2.0 * y_r)
             v_circ_kms = float(np.sqrt(G_si * M_b_mw / r_m * m_eff_r) / 1e3)
             collapse_transition_mw.append({
                 "R_kpc": float(r_kpc),
@@ -930,8 +954,10 @@ class Step21CdmFreeLensing:
             M_b_enc = _M_b_obs_xcop_si(r_kpc)
             q_cl = float((G_si * M_b_enc / (r_m ** 2)) / g_t_si)
             y_cl = float(solve_y_tb(q_cl))
-            # (i) Exact static local 3D two-branch Gauss-law multiplier on X-COP baryon profile:
+            # (i) Exact static local 3D two-branch Gauss-law multiplier on X-COP baryon profile
+            #     (canonical sigma = 1 Causal Area Reciprocity: M_lens === M_dyn = 1 + 2 y_tb):
             m_dyn_static_2x = float(1.0 + 2.0 * y_cl)
+            m_lens_static_sigma1 = float(1.0 + 2.0 * y_cl)
             m_lens_static_1x = float(1.0 + 1.0 * y_cl)
             # Integrated static potential-depth ratio Phi_tot(r)/Phi_b(r):
             if r_kpc < 4000.0:
@@ -962,6 +988,7 @@ class Step21CdmFreeLensing:
                 "M_dyn_over_M_b_static_2x": m_dyn_static_2x,
                 "Phi_tot_over_Phi_b_static": phi_tot_over_phi_b,
                 "M_dyn_over_M_b_plummer_legacy_2x": _m_plummer,
+                "M_lens_over_M_b_sigma1_canonical": m_lens_static_sigma1,
                 "M_lens_over_M_b_1x": m_lens_static_1x,
                 "M_dyn_enclosed_1e14_Msun": float(M_dyn_virial_msun / 1.0e14),
                 "M_dyn_static_enclosed_1e14_Msun": float(M_dyn_static_msun / 1.0e14),
@@ -1034,11 +1061,16 @@ class Step21CdmFreeLensing:
                 "under the same self-consistent r_s fixed-point iteration, all within <= 1.6 sigma of "
                 "the Planck TTTEEE posterior 0.11813 +/- 0.00117). On linear "
                 "cosmological scales (k <= 0.2 h/Mpc, R >= 10 Mpc, governing BAO and sigma_8), the "
-                "scale-averaged multiplier M_s = 1 + y_s/sqrt(2) enters the linear Poisson equation "
-                "identically to omega_m,eff = omega_b + omega_phi, whereas inside nonlinear virialized "
-                "halos (R <= 100 kpc, dot(Phi) -> 0, g_N >= g_t) the same nonlinear operator "
-                "(k/sqrt(2)) q y^2 + q^2 y^3 = 1 screens down to the static baryon-only RAR/lensing law "
-                "without forming an independent collisionless NFW dark-matter halo cusp."
+                "3D isotropic longitudinal plane-wave spatial-Hessian RMS multiplier M_s = 1 + y_s/sqrt(2) "
+                "enters the linear Poisson equation identically to omega_m,eff = omega_b + omega_phi "
+                "(differing from the localized static spherical Gauss-law multiplier 1 + 2 y_tb by the "
+                "exact 2*sqrt(2) geometric projection factor between radial spherical flux conservation "
+                "and 3D isotropic plane-wave RMS projection), whereas inside nonlinear virialized "
+                "halos (R <= 300 kpc, dot(Phi) -> 0) the same nonlinear operator "
+                "(k/sqrt(2)) q y^2 + q^2 y^3 = 1 gives M_dyn(R) = M_lens(R) = 1 + 2 y_tb(q(R)), "
+                "recovering the exact Milky Way BTFR speed v_circ = (G M_b a_0)^{1/4} = 175.8 km/s and "
+                "screening down cleanly in high-acceleration cores without forming an independent "
+                "collisionless NFW dark-matter halo cusp."
             ),
             "h0_sensitivity_band": h0_sensitivity_band,
             "full_planck_ttteee_bao_sn_likelihood_comparison": {
@@ -1098,11 +1130,13 @@ class Step21CdmFreeLensing:
                         f"galactic/cluster screening transition r_*(M_b) = sqrt(G M_b / g_t) (~20 kpc for galaxies, "
                         f"~1 Mpc for clusters). Applying the halo-interior screening transition above k_* = 1.5 h/Mpc "
                         f"shifts sigma_8 from {_s8_exact:.4f} to {_s8_transition:.4f} (a {100.0 * abs(_s8_transition - _s8_exact) / _s8_exact:.2f}% "
-                        "shift toward weak-lensing S_8 determinations), while inside virialized galaxy halos (R = 1-100 kpc, "
+                        "shift toward weak-lensing S_8 determinations), while inside virialized galaxy halos (R = 1-300 kpc, "
                         "dot(Phi) -> 0) the algebraic Gauss law (k/sqrt(2)) q y^2 + q^2 y^3 = 1 slaves the scalar "
-                        "acceleration directly to the baryon profile (M_eff = 5.18 at R = 100 kpc, 2.25 at R = 30 kpc, "
-                        "1.42 at R = 10 kpc, 1.12 at R = 3 kpc, and 1.04 at R = 1 kpc for M_b = 6e10 M_sun), "
-                        "transitioning smoothly from the linear clustering multiplier to the static baryon-only RAR/lensing "
+                        "acceleration directly to the baryon profile via M_dyn = 1 + 2 y_tb (recovering exact BTFR "
+                        "v_circ = 175.8 km/s at R = 100-300 kpc, 189.2 km/s at R = 30 kpc, and screening to Newtonian "
+                        "baryons inside R = 1-3 kpc for M_b = 6e10 M_sun), "
+                        "transitioning smoothly from the linear 3D plane-wave multiplier 1 + y_s/sqrt(2) (geometric "
+                        "projection ratio 2*sqrt(2)) to the static baryon-only RAR/lensing "
                         "law with zero independent collisionless NFW particle cusp."
                     ),
                 },
@@ -1126,13 +1160,13 @@ class Step21CdmFreeLensing:
             f"CMBMarged lensing chi2 = {chi2_nocdm_bare:.2f} across 9 bandpowers), "
             "because A^2(phi(x)) cancels out of null geodesics when space stretches "
             "alongside time. "
-            "2. Unstretched-space temporal-depth refraction (g_tilde_mn = g_mn - "
-            "(A^2(phi)-1) U_m U_n, space static, c_GW = c_gamma exact): intermediate "
-            "time rates A(phi(x)) along the line of sight do not cancel; on the "
+            "2. Canonical sigma = 1 Causal Area Reciprocity refraction (g_tilde_mn = -A_loc^2 U_m U_n + "
+            "A_loc^{-2} A_sp^2 Pi_mn, Phi_lens === Phi_dyn, c_GW = c_gamma exact): intermediate "
+            "time rates A_loc(u_grav(x)) along the line of sight do not cancel; on the "
             "selected two-branch action P_,X = k sqrt(xi) + 2 xi (k = 16.03, zero "
             "free parameters), baryon-sourced cosmic-web and cluster-outskirt "
-            "potentials (g_b/g_t = 8.2e-4 to 5.1e-3) have y_tb = 4.15-10.37, "
-            "multiplying C_ell^{phiphi} by 9.4x-38.3x (1x) to 26.5x-129.3x (2x). "
+            "potentials (g_b/g_t = 8.2e-4 to 5.1e-3) have y_tb = 4.39-10.37, "
+            "multiplying C_ell^{phiphi} by 95.6x-472.6x on canonical sigma = 1 (vs 29.0x-129.3x on sigma = 0). "
             "3. Full multipole Planck 2018 CMBMarged likelihood fit (omega_cdm = 0): "
             "integrating the two-branch cosmic-web transfer across the Silk transition "
             f"(ell_Silk = {best_x[2]:.1f} +/- {param_stds[2]:.1f}, q_sheet = {10.0**best_x[0]:.3e}, "

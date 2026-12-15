@@ -1,0 +1,120 @@
+2026-11-19 11:55:32 [INFO] ============================================================
+2026-11-19 11:55:32 [INFO] Step 27: CDM-Free TT/TE/EE Evaluation (TeVeS test)
+2026-11-19 11:55:32 [INFO] ============================================================
+2026-11-19 11:55:32 [PROCESS] hi_class @ posterior, omega_cdm = 0.1155
+2026-11-19 11:55:33 [PROCESS] hi_class @ posterior, omega_cdm = 0
+2026-11-19 11:55:37 [PROCESS] pliklite evaluation unavailable: 'module' object is not callable
+2026-11-19 11:55:37 [PROCESS] [WRITE] /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-HC/results/step_27_cdm_free_ttteee.json
+2026-11-19 11:55:53 [INFO] ============================================================
+2026-11-19 11:55:53 [INFO] Step 27: CDM-Free TT/TE/EE Evaluation (TeVeS test)
+2026-11-19 11:55:53 [INFO] ============================================================
+2026-11-19 11:55:53 [PROCESS] hi_class @ posterior, omega_cdm = 0.1155
+2026-11-19 11:55:53 [PROCESS] hi_class @ posterior, omega_cdm = 0
+2026-11-19 11:55:57 [PROCESS] pliklite evaluation unavailable: 'A_planck'
+2026-11-19 11:55:57 [PROCESS] [WRITE] /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-HC/results/step_27_cdm_free_ttteee.json
+2026-11-19 11:56:08 [INFO] ============================================================
+2026-11-19 11:56:08 [INFO] Step 27: CDM-Free TT/TE/EE Evaluation (TeVeS test)
+2026-11-19 11:56:08 [INFO] ============================================================
+2026-11-19 11:56:08 [PROCESS] hi_class @ posterior, omega_cdm = 0.1155
+2026-11-19 11:56:08 [PROCESS] hi_class @ posterior, omega_cdm = 0
+2026-11-19 11:56:12 [PROCESS] pliklite TTTEEE chi2 [cdm] = 416957.93
+2026-11-19 11:56:12 [PROCESS] pliklite TTTEEE chi2 [nocdm] = 416957.92
+2026-11-19 11:56:12 [PROCESS] [WRITE] /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-HC/results/step_27_cdm_free_ttteee.json
+2026-11-19 11:56:21 [INFO] ============================================================
+2026-11-19 11:56:21 [INFO] Step 27: CDM-Free TT/TE/EE Evaluation (TeVeS test)
+2026-11-19 11:56:21 [INFO] ============================================================
+2026-11-19 11:56:21 [PROCESS] hi_class @ posterior, omega_cdm = 0.1155
+2026-11-19 11:56:22 [PROCESS] hi_class @ posterior, omega_cdm = 0
+2026-11-19 11:56:26 [PROCESS] pliklite TTTEEE chi2 [cdm] = 6732776732903164.00
+2026-11-19 11:56:26 [PROCESS] pliklite TTTEEE chi2 [nocdm] = 41665071538253152.00
+2026-11-19 11:56:26 [PROCESS] [WRITE] /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-HC/results/step_27_cdm_free_ttteee.json
+2026-11-19 11:57:23 [INFO] ============================================================
+2026-11-19 11:57:23 [INFO] Step 27: CDM-Free TT/TE/EE Evaluation (TeVeS test)
+2026-11-19 11:57:23 [INFO] ============================================================
+2026-11-19 11:57:23 [PROCESS] hi_class @ posterior, omega_cdm = 0.1155
+2026-11-19 11:57:24 [PROCESS] hi_class @ posterior, omega_cdm = 0
+2026-11-19 11:57:27 [PROCESS] pliklite TTTEEE chi2 [cdm] = 7374.71
+2026-11-19 11:57:27 [PROCESS] pliklite TTTEEE chi2 [nocdm] = 1314831.11
+2026-11-19 11:57:27 [PROCESS] [WRITE] /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-HC/results/step_27_cdm_free_ttteee.json
+2026-11-19 11:58:35 [INFO] ============================================================
+2026-11-19 11:58:35 [INFO] Step 27: CDM-Free TT/TE/EE Evaluation (TeVeS test)
+2026-11-19 11:58:35 [INFO] ============================================================
+2026-11-19 11:58:35 [PROCESS] hi_class @ posterior, omega_cdm = 0.1155
+2026-11-19 11:58:36 [PROCESS] hi_class @ posterior, omega_cdm = 0
+2026-11-19 11:58:37 [PROCESS] native TEP (background-only) @ omega_cdm = 0.1155
+2026-11-19 11:58:37 [PROCESS] native TEP @ omega_cdm = 0
+2026-11-19 11:58:37 [PROCESS] plain LCDM calibration baseline
+2026-11-19 11:58:40 [PROCESS] pliklite TTTEEE chi2 [lcdm_baseline] = 10341.07
+2026-11-19 11:58:40 [PROCESS] pliklite TTTEEE chi2 [tep_native_cdm] = 7341.51
+2026-11-19 11:58:40 [PROCESS] pliklite TTTEEE chi2 [tep_active_cdm] = 7374.71
+2026-11-19 11:58:40 [PROCESS] pliklite TTTEEE chi2 [tep_native_nocdm] = 1314775.97
+2026-11-19 11:58:40 [PROCESS] pliklite TTTEEE chi2 [tep_active_nocdm] = 1314831.11
+2026-11-19 11:58:40 [PROCESS] [WRITE] /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-HC/results/step_27_cdm_free_ttteee.json
+2026-11-19 11:58:56 [INFO] ============================================================
+2026-11-19 11:58:56 [INFO] Step 27: CDM-Free TT/TE/EE Evaluation (TeVeS test)
+2026-11-19 11:58:56 [INFO] ============================================================
+2026-11-19 11:58:56 [PROCESS] hi_class @ posterior, omega_cdm = 0.1155
+2026-11-19 11:58:57 [PROCESS] hi_class @ posterior, omega_cdm = 0
+2026-11-19 11:58:57 [PROCESS] native TEP (background-only) @ omega_cdm = 0.1155
+2026-11-19 11:58:58 [PROCESS] native TEP @ omega_cdm = 0
+2026-11-19 11:58:58 [PROCESS] plain LCDM calibration baseline
+2026-11-19 11:59:01 [PROCESS] pliklite TTTEEE chi2 [lcdm_baseline] = 614.27
+2026-11-19 11:59:01 [PROCESS] pliklite TTTEEE chi2 [tep_native_cdm] = 7341.51
+2026-11-19 11:59:01 [PROCESS] pliklite TTTEEE chi2 [tep_active_cdm] = 7374.71
+2026-11-19 11:59:01 [PROCESS] pliklite TTTEEE chi2 [tep_native_nocdm] = 1314775.97
+2026-11-19 11:59:01 [PROCESS] pliklite TTTEEE chi2 [tep_active_nocdm] = 1314831.11
+2026-11-19 11:59:01 [PROCESS] [WRITE] /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-HC/results/step_27_cdm_free_ttteee.json
+2026-12-01 16:18:48 [INFO] ============================================================
+2026-12-01 16:18:48 [INFO] Step 27: CDM-Free TT/TE/EE Evaluation (TeVeS test)
+2026-12-01 16:18:48 [INFO] ============================================================
+2026-12-01 16:18:48 [PROCESS] hi_class @ posterior, omega_cdm = 0.1155
+2026-12-01 16:18:50 [PROCESS] hi_class @ posterior, omega_cdm = 0
+2026-12-01 16:18:50 [PROCESS] native TEP (background-only) @ omega_cdm = 0.1155
+2026-12-01 16:18:51 [PROCESS] native TEP @ omega_cdm = 0
+2026-12-01 16:18:51 [PROCESS] plain LCDM calibration baseline
+2026-12-01 16:18:51 [PROCESS] active TEP @ full-TTTEEE posterior (free omega_cdm = 0.11813)
+2026-12-01 16:18:52 [PROCESS] active TEP @ zero-parameter clock-slope root (omega_phi = 0.11815)
+2026-12-01 16:18:56 [PROCESS] pliklite TTTEEE chi2 [lcdm_baseline] = 614.27
+2026-12-01 16:18:56 [PROCESS] pliklite TTTEEE chi2 [tep_native_cdm] = 7341.51
+2026-12-01 16:18:56 [PROCESS] pliklite TTTEEE chi2 [tep_active_cdm] = 7374.71
+2026-12-01 16:18:56 [PROCESS] pliklite TTTEEE chi2 [tep_native_nocdm] = 1314775.97
+2026-12-01 16:18:56 [PROCESS] pliklite TTTEEE chi2 [tep_active_nocdm] = 1314831.11
+2026-12-01 16:18:56 [PROCESS] pliklite TTTEEE chi2 [tep_active_ttteee_free_cdm] = 582.13
+2026-12-01 16:18:56 [PROCESS] pliklite TTTEEE chi2 [tep_active_zero_param_omega_phi] = 582.13
+2026-12-01 16:18:56 [PROCESS] [WRITE] /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-HC/results/step_27_cdm_free_ttteee.json
+2026-12-01 16:19:53 [INFO] ============================================================
+2026-12-01 16:19:53 [INFO] Step 27: CDM-Free TT/TE/EE Evaluation (TeVeS test)
+2026-12-01 16:19:53 [INFO] ============================================================
+2026-12-01 16:19:53 [PROCESS] hi_class @ posterior, omega_cdm = 0.1155
+2026-12-01 16:19:54 [PROCESS] hi_class @ posterior, omega_cdm = 0
+2026-12-01 16:19:55 [PROCESS] native TEP (background-only) @ omega_cdm = 0.1155
+2026-12-01 16:19:55 [PROCESS] native TEP @ omega_cdm = 0
+2026-12-01 16:19:55 [PROCESS] plain LCDM calibration baseline
+2026-12-01 16:19:56 [PROCESS] active TEP @ full-TTTEEE posterior (free omega_cdm = 0.11813)
+2026-12-01 16:19:56 [PROCESS] active TEP @ zero-parameter clock-slope root (omega_phi = 0.11815)
+2026-12-01 16:20:00 [PROCESS] pliklite TTTEEE chi2 [lcdm_baseline] = 614.27
+2026-12-01 16:20:00 [PROCESS] pliklite TTTEEE chi2 [tep_native_cdm] = 7341.51
+2026-12-01 16:20:00 [PROCESS] pliklite TTTEEE chi2 [tep_active_cdm] = 7374.71
+2026-12-01 16:20:00 [PROCESS] pliklite TTTEEE chi2 [tep_native_nocdm] = 1314775.97
+2026-12-01 16:20:00 [PROCESS] pliklite TTTEEE chi2 [tep_active_nocdm] = 1314831.11
+2026-12-01 16:20:00 [PROCESS] pliklite TTTEEE chi2 [tep_active_ttteee_free_cdm] = 582.13
+2026-12-01 16:20:00 [PROCESS] pliklite TTTEEE chi2 [tep_active_zero_param_omega_phi] = 582.13
+2026-12-01 16:20:00 [PROCESS] [WRITE] /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-HC/results/step_27_cdm_free_ttteee.json
+2026-12-01 17:17:45 [INFO] ============================================================
+2026-12-01 17:17:45 [INFO] Step 27: CDM-Free TT/TE/EE Evaluation (TeVeS test)
+2026-12-01 17:17:45 [INFO] ============================================================
+2026-12-01 17:17:45 [PROCESS] hi_class @ posterior, omega_cdm = 0.1155
+2026-12-01 17:17:46 [PROCESS] hi_class @ posterior, omega_cdm = 0
+2026-12-01 17:17:47 [PROCESS] native TEP (background-only) @ omega_cdm = 0.1155
+2026-12-01 17:17:47 [PROCESS] native TEP @ omega_cdm = 0
+2026-12-01 17:17:47 [PROCESS] plain LCDM calibration baseline
+2026-12-01 17:17:48 [PROCESS] active TEP @ full-TTTEEE posterior (free omega_cdm = 0.11813)
+2026-12-01 17:17:48 [PROCESS] active TEP @ zero-parameter clock-slope root (omega_phi = 0.11815)
+2026-12-01 17:17:52 [PROCESS] pliklite TTTEEE chi2 [lcdm_baseline] = 614.27
+2026-12-01 17:17:52 [PROCESS] pliklite TTTEEE chi2 [tep_native_cdm] = 7341.51
+2026-12-01 17:17:52 [PROCESS] pliklite TTTEEE chi2 [tep_active_cdm] = 7374.71
+2026-12-01 17:17:52 [PROCESS] pliklite TTTEEE chi2 [tep_native_nocdm] = 1314775.97
+2026-12-01 17:17:52 [PROCESS] pliklite TTTEEE chi2 [tep_active_nocdm] = 1314831.11
+2026-12-01 17:17:52 [PROCESS] pliklite TTTEEE chi2 [tep_active_ttteee_free_cdm] = 582.13
+2026-12-01 17:17:52 [PROCESS] pliklite TTTEEE chi2 [tep_active_zero_param_omega_phi] = 582.13
+2026-12-01 17:17:52 [PROCESS] [WRITE] /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-HC/results/step_27_cdm_free_ttteee.json

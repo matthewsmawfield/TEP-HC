@@ -30,6 +30,8 @@ Thumbs.db
 .devin/
 feedback
 results/mcmc_chains/
+results/*.dynesty.save
+results/evidence_evaluations/
 data/interim/
 results/jordan_*.ini
 results/jordan_*.dat
@@ -43,3 +45,7 @@ manuscripts/
 
 # Editor workspace state
 *.code-workspace
+
+# Cleanup / hygiene rules
+.pytest_cache/
+.venv*/

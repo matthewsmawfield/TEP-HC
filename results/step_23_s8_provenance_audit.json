@@ -1,7 +1,7 @@
 {
   "step": "23",
   "title": "S8 provenance and perturbation-channel audit",
-  "timestamp": "2026-10-13T01:22:24.205999Z",
+  "timestamp": "2026-10-24T13:33:38.539642Z",
   "fixed_cosmology": {
     "H0": 67.36,
     "omega_b": 0.022383,
@@ -98,6 +98,16 @@
       "LCDM_gap_sigma": 3.88823728658904,
       "TEP_gap_sigma": 3.9524205875200216,
       "TEP_minus_LCDM_gap_sigma": 0.06418330093098144
+    },
+    "DES-Y6": {
+      "external_S8": 0.789,
+      "external_err": 0.012,
+      "external_analysis": "DES Y6 3x2pt (arXiv:2601.14559)",
+      "LCDM_at_fixed_cosmology": 0.8421000338720137,
+      "TEP_at_fixed_cosmology": 0.8431911499878404,
+      "LCDM_gap_sigma": 4.425002822667806,
+      "TEP_gap_sigma": 4.515929165653363,
+      "TEP_minus_LCDM_gap_sigma": 0.09092634298555706
     },
     "KiDS-1000": {
       "external_S8": 0.759,

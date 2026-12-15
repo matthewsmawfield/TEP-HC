@@ -1,0 +1,212 @@
+{
+  "step": "step_27_cdm_free_ttteee",
+  "posterior_point": {
+    "output": "tCl,pCl,lCl,mPk",
+    "lensing": "yes",
+    "modes": "s",
+    "l_max_scalars": 2508,
+    "non_linear": "none",
+    "H0": 66.77,
+    "omega_b": 0.02144,
+    "A_s": 2.1e-09,
+    "n_s": 0.9956,
+    "tau_reio": 0.0497,
+    "tep_mode": "yes",
+    "z_T": 5.0,
+    "n_T": 2.0,
+    "epsilon_T": 0.00547,
+    "gravity_model": "tep",
+    "M2_evolution": "yes",
+    "use_pert_var_deltaphi_smg": "yes",
+    "pert_initial_conditions_smg": "zero",
+    "tep_screening_s": 1.0,
+    "tep_kin_boost": 10.0,
+    "omega_cdm": 0.1155
+  },
+  "zero_param_clock_slope_root": {
+    "H0_km_s_Mpc": 68.16734451570775,
+    "omega_b": 0.02247,
+    "omega_phi_derived_clock_slope": 0.11815328737292109,
+    "A_planck_ttteee": 1.01869
+  },
+  "sigma8": {
+    "lcdm_baseline": 0.8229570537296701,
+    "tep_native_cdm": 0.8185365450318277,
+    "tep_active_cdm": 0.8209321047194994,
+    "tep_native_nocdm": 0.07488453307221977,
+    "tep_active_nocdm": 0.07485580503242896,
+    "tep_active_ttteee_free_cdm": 0.830040004479258,
+    "tep_active_zero_param_omega_phi": 0.8301153954519243
+  },
+  "pliklite_ttteee_chi2": {
+    "lcdm_baseline": 614.2710568403245,
+    "tep_native_cdm": 7341.5098851298735,
+    "tep_active_cdm": 7374.712947582284,
+    "tep_native_nocdm": 1314775.9727324017,
+    "tep_active_nocdm": 1314831.1103505234,
+    "tep_active_ttteee_free_cdm": 582.1282322462803,
+    "tep_active_zero_param_omega_phi": 582.1255237220604
+  },
+  "delta_chi2_nocdm_minus_cdm": 1307456.397402941,
+  "delta_chi2_zero_param_minus_ttteee_free_cdm": -0.0027085242198836568,
+  "delta_AIC_zero_param_minus_ttteee_free_cdm": -2.0027085242198837,
+  "acoustic_peaks": {
+    "lcdm_baseline": [
+      {
+        "ell": 221,
+        "D_ell": 5731.383582516818
+      },
+      {
+        "ell": 537,
+        "D_ell": 2593.957307277787
+      },
+      {
+        "ell": 814,
+        "D_ell": 2541.275974343546
+      },
+      {
+        "ell": 1128,
+        "D_ell": 1240.8241136822649
+      }
+    ],
+    "tep_native_cdm": [
+      {
+        "ell": 222,
+        "D_ell": 5651.560820329271
+      },
+      {
+        "ell": 538,
+        "D_ell": 2697.8354959002004
+      },
+      {
+        "ell": 817,
+        "D_ell": 2601.393738968934
+      },
+      {
+        "ell": 1131,
+        "D_ell": 1291.8583863601893
+      }
+    ],
+    "tep_active_cdm": [
+      {
+        "ell": 222,
+        "D_ell": 5646.863875895982
+      },
+      {
+        "ell": 538,
+        "D_ell": 2696.0940744035374
+      },
+      {
+        "ell": 817,
+        "D_ell": 2600.9702451549592
+      },
+      {
+        "ell": 1131,
+        "D_ell": 1291.0621239096401
+      }
+    ],
+    "tep_native_nocdm": [
+      {
+        "ell": 300,
+        "D_ell": 13633.39665373172
+      },
+      {
+        "ell": 783,
+        "D_ell": 5501.6838779785585
+      },
+      {
+        "ell": 1231,
+        "D_ell": 2934.9064394388624
+      },
+      {
+        "ell": 1683,
+        "D_ell": 1534.7624561853522
+      }
+    ],
+    "tep_active_nocdm": [
+      {
+        "ell": 300,
+        "D_ell": 13633.47796169982
+      },
+      {
+        "ell": 783,
+        "D_ell": 5501.640357822905
+      },
+      {
+        "ell": 1231,
+        "D_ell": 2934.8047747452792
+      },
+      {
+        "ell": 1683,
+        "D_ell": 1534.6839220136571
+      }
+    ],
+    "tep_active_ttteee_free_cdm": [
+      {
+        "ell": 220,
+        "D_ell": 5945.869536970907
+      },
+      {
+        "ell": 536,
+        "D_ell": 2690.9895818212913
+      },
+      {
+        "ell": 813,
+        "D_ell": 2631.001487409056
+      },
+      {
+        "ell": 1126,
+        "D_ell": 1286.3520146853095
+      }
+    ],
+    "tep_active_zero_param_omega_phi": [
+      {
+        "ell": 220,
+        "D_ell": 5945.3082932769785
+      },
+      {
+        "ell": 536,
+        "D_ell": 2690.8213787111986
+      },
+      {
+        "ell": 813,
+        "D_ell": 2630.9625631114204
+      },
+      {
+        "ell": 1126,
+        "D_ell": 1286.3134219774086
+      }
+    ]
+  },
+  "peak_height_ratios": {
+    "lcdm_baseline": {
+      "H2_over_H1": 0.4525883270473243,
+      "H3_over_H2": 0.9796907478829991
+    },
+    "tep_native_cdm": {
+      "H2_over_H1": 0.4773611364485004,
+      "H3_over_H2": 0.9642521728705011
+    },
+    "tep_active_cdm": {
+      "H2_over_H1": 0.47744980818680544,
+      "H3_over_H2": 0.9647179116813189
+    },
+    "tep_native_nocdm": {
+      "H2_over_H1": 0.4035446204429652,
+      "H3_over_H2": 0.5334560299231901
+    },
+    "tep_active_nocdm": {
+      "H2_over_H1": 0.4035390216112515,
+      "H3_over_H2": 0.5334417707933626
+    },
+    "tep_active_ttteee_free_cdm": {
+      "H2_over_H1": 0.4525813365209157,
+      "H3_over_H2": 0.9777077938846442
+    },
+    "tep_active_zero_param_omega_phi": {
+      "H2_over_H1": 0.45259576896189047,
+      "H3_over_H2": 0.9777544447679213
+    }
+  },
+  "interpretation": "Paired Boltzmann point evaluation of the pre-recombination acoustic well-driving requirement (the TeVeS test). Removing the well-driving density entirely (omega_cdm = 0, no clock-slope replacement) collapses sigma_8 to 0.075, degrades H3/H2 from 0.965-0.980 to 0.533, and degrades Planck plik_lite TTTEEE by Delta_chi2 = +1.31e6. Conversely, supplying the pre-recombination well depth with the zero-parameter baryon clock-slope density omega_phi = omega_b (y_s / sqrt(2)) = 0.11815 at the unique fixed-point root (H_0 = 68.167 km/s/Mpc, omega_b = 0.02247) of nabla.[P_{,X}(|nabla u|) nabla u] = beta_A rho_b (k = 16.03, Step 21 Part C) with active SMG deltaphi perturbations restores ell_1..4 = (220, 536, 813, 1126), H2/H1 = 0.453 and H3/H2 = 0.978 (vs LCDM 0.453 and 0.980), sigma_8 = 0.830, and plik_lite TTTEEE chi2 = 582.13 (improving over the plain LCDM baseline 614.27 and matching the free-omega_cdm TTTEEE posterior 582.13 to Delta_chi2 = -0.003 with one fewer free parameter, Delta_AIC = -2.00)."
+}

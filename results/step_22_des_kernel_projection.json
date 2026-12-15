@@ -1,7 +1,7 @@
 {
   "step": "22",
   "title": "DES-Y3-style kernel-projected weak-lensing comparison",
-  "timestamp": "2026-10-13T01:19:15.773533Z",
+  "timestamp": "2026-10-24T13:32:22.317033Z",
   "fixed_cosmology": {
     "H0": 67.36,
     "omega_b": 0.022383,
@@ -80,6 +80,17 @@
       "LCDM_gap_at_fixed_cosmology": null,
       "directly_comparable": false,
       "external_analysis": "DES Y3 3x2pt",
+      "reason": "Published S8 uses sigma8(z=0); this kernel average is a different statistic."
+    },
+    "DES-Y6": {
+      "external_S8": 0.789,
+      "external_err": 0.012,
+      "TEP_kernel_projected": 0.6712033412127378,
+      "LCDM_kernel_projected": 0.6715758589541154,
+      "TEP_gap_sigma_at_mc_posterior": null,
+      "LCDM_gap_at_fixed_cosmology": null,
+      "directly_comparable": false,
+      "external_analysis": "DES Y6 3x2pt (arXiv:2601.14559)",
       "reason": "Published S8 uses sigma8(z=0); this kernel average is a different statistic."
     },
     "KiDS-1000": {
