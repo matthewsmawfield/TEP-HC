@@ -685,129 +685,96 @@ class Step00bInstall:
         # Minimal config already created in step_05
         print_status("  ✓ Test configurations ready")
     
-    def _install_hi_class(self, force: bool = False) -> bool:
-        """Install hi_class from GitHub with TEP module support."""
-        print_status("\n📦 Installing hi_class (Horndeski in CLASS)...", "PROCESS")
-        
+    def _verify_patched_hi_class(self) -> bool:
+        """Verify the pinned patched hi_class build exists and supports tep_mode.
+
+        The production cobaya yamls pin `path: external/hi_class/hi_class`, so
+        what matters is that *that* build exists and carries the TEP patches —
+        not merely that some `classy` module is importable in the ambient
+        environment (a vanilla PyPI/classy CLASS build would otherwise trick
+        the installer into skipping the patched build entirely).
+        """
+        import glob as _glob
+        hi_root = self.root_dir / "external" / "hi_class" / "hi_class"
+        build_libs = sorted(_glob.glob(str(hi_root / "build" / "lib.*")))
+        if not build_libs:
+            return False
+        probe = (
+            "import sys;"
+            f"sys.path.insert(0, {build_libs[-1]!r});"
+            "from classy import Class;"
+            "c=Class();"
+            "c.set({'output':'tCl','tep_mode':'yes','epsilon_T':0.006,'z_T':5.0,'n_T':2.0,"
+            "'H0':67.4,'omega_b':0.02237,'omega_cdm':0.12,'A_s':2.1e-9,'n_s':0.965,'tau_reio':0.054});"
+            "c.compute()"
+        )
         try:
-            # Check if already installed
+            result = subprocess.run(
+                [sys.executable, "-c", probe],
+                capture_output=True, text=True, timeout=180,
+            )
+            return result.returncode == 0
+        except Exception:
+            return False
+
+    def _install_hi_class(self, force: bool = False) -> bool:
+        """Build the vendored patched hi_class in place.
+
+        The canonical source of truth is the vendored tree
+        external/hi_class/hi_class: upstream hi_class @ 50f447c (merge of
+        emiliobellini/hi_class PR #15) + hiclass_tep_native.patch +
+        hiclass_tep_perturbation_closure.patch + cython/numpy compatibility
+        fixes. Upstream history is unstable — the original submodule pin was
+        force-pushed away and the canonical patches no longer apply to current
+        upstream master — so cloning upstream is no longer attempted. The TEP
+        patch files remain in external/patches/ as the authoritative record of
+        the modifications.
+        """
+        print_status("\n📦 Building hi_class (Horndeski in CLASS) with TEP patches...", "PROCESS")
+
+        try:
+            # Check if already built: the pinned patched build must exist and
+            # pass a live tep_mode computation. An importable but unpatched
+            # classy is not sufficient (it lacks tep_mode and gravity_model=tep).
             if not force:
-                try:
-                    import classy
-                    print_status("  ✓ hi_class already installed", "SUCCESS")
+                if self._verify_patched_hi_class():
+                    print_status("  ✓ Patched hi_class already built (tep_mode verified)", "SUCCESS")
                     return True
-                except ImportError:
-                    pass
-            
+                print_status("  Patched hi_class build missing or fails tep_mode verification — building", "INFO")
+
             import subprocess
-            import tempfile
             import shutil
-            
-            # Create installation directory
-            install_dir = self.root_dir / "external" / "hi_class"
-            install_dir.mkdir(parents=True, exist_ok=True)
-            
-            print_status("  Cloning hi_class repository...", "PROCESS")
-            print_status("    URL: https://github.com/miguelzuma/hi_class.git", "INFO")
-            print_status("    Branch: master", "INFO")
-            
-            # Clone hi_class
-            with tempfile.TemporaryDirectory() as tmpdir:
-                clone_cmd = [
-                    "git", "clone", "--depth", "1",
-                    "https://github.com/miguelzuma/hi_class.git",
-                    str(Path(tmpdir) / "hi_class")
-                ]
-                
-                print_status("  Running git clone...", "PROCESS")
-                result = subprocess.run(
-                    clone_cmd,
-                    capture_output=True,
-                    text=True,
-                    timeout=120
-                )
-                
-                if result.returncode != 0:
-                    print_status(f"  ✗ Git clone failed: {result.stderr[:100]}", "ERROR")
-                    return False
-                
-                hi_class_source = Path(tmpdir) / "hi_class"
-                print_status("  ✓ Repository cloned successfully", "SUCCESS")
-                
-                # Apply native TEP background-only patch (tep_mode in background.c)
-                patch_file = self.root_dir / "external" / "patches" / "hiclass_tep_native.patch"
-                if not patch_file.exists():
-                    print_status(f"  ✗ TEP patch not found: {patch_file}", "ERROR")
-                    return False
-                print_status("  Applying native TEP patch (tep_mode)...", "PROCESS")
-                patch_result = subprocess.run(
-                    ["patch", "-p1", "-i", str(patch_file)],
-                    cwd=hi_class_source,
-                    capture_output=True,
-                    text=True,
-                )
-                if patch_result.returncode != 0:
-                    print_status("  ✗ TEP patch failed to apply", "ERROR")
-                    print_status(f"    {patch_result.stderr[:300]}", "ERROR")
-                    return False
-                if "tep_mode" not in (hi_class_source / "source" / "background.c").read_text():
-                    print_status("  ✗ Patch applied but tep_mode missing from background.c", "ERROR")
-                    return False
-                print_status("  ✓ Native TEP patch applied (background.c, input.c, background.h)", "SUCCESS")
 
-                # Apply active-perturbation closure patch (delta-phi SMG sector,
-                # screened kineticity branch; must follow the native patch)
-                closure_patch = self.root_dir / "external" / "patches" / "hiclass_tep_perturbation_closure.patch"
-                if not closure_patch.exists():
-                    print_status(f"  ✗ TEP closure patch not found: {closure_patch}", "ERROR")
-                    return False
-                print_status("  Applying TEP perturbation-closure patch (gravity_model=tep, deltaphi SMG sector)...", "PROCESS")
-                patch_result = subprocess.run(
-                    ["patch", "-p1", "-i", str(closure_patch)],
-                    cwd=hi_class_source,
-                    capture_output=True,
-                    text=True,
-                )
-                if patch_result.returncode != 0:
-                    print_status("  ✗ TEP closure patch failed to apply", "ERROR")
-                    print_status(f"    {patch_result.stderr[:300]}", "ERROR")
-                    return False
-                if "gravity_model_smg == tep" not in (hi_class_source / "gravity_smg" / "gravity_functions_smg.c").read_text():
-                    print_status("  ✗ Closure patch applied but gravity_model=tep missing from gravity_functions_smg.c", "ERROR")
-                    return False
-                print_status("  ✓ Closure patch applied (gravity_smg/*, models/tep.*, deltaphi sector)", "SUCCESS")
+            hi_class_source = self.root_dir / "external" / "hi_class" / "hi_class"
 
-                # Compile hi_class
-                print_status("  Compiling hi_class...", "PROCESS")
-                print_status("    This may take 2-5 minutes...", "INFO")
-                
-                # Clean any previous build
-                build_dir = hi_class_source / "build"
-                if build_dir.exists():
-                    shutil.rmtree(build_dir)
-                
-                # Configure and build using the python/ subdirectory
-                import sys
-                
-                # Apply compatibility patches for modern Python/NumPy/Cython
-                print_status("    Applying compatibility patches...", "PROCESS")
-                
-                # Patch 1: Fix NumPy types in classy.pyx (np.int_t -> np.int64_t)
-                classy_pyx = hi_class_source / "python" / "classy.pyx"
-                if classy_pyx.exists():
-                    content = classy_pyx.read_text()
-                    content = content.replace("ctypedef np.float_t DTYPE_t", "ctypedef np.float64_t DTYPE_t")
-                    content = content.replace("ctypedef np.int_t DTYPE_i", "ctypedef np.int64_t DTYPE_i")
-                    classy_pyx.write_text(content)
-                    print_status("      ✓ Patched classy.pyx for NumPy compatibility", "INFO")
-                
-                # Patch 2: Fix setup.py for Cython compatibility
-                setup_py = hi_class_source / "python" / "setup.py"
-                if setup_py.exists():
-                    content = setup_py.read_text()
-                    # Replace the cython_directives line with modern approach
-                    old_directive = "classy_ext.cython_directives = {'language_level': \"3\" if sys.version_info.major>=3 else \"2\"}"
-                    new_directive = '''# Fix Cython compatibility with newer versions
+            # Verify the vendored canonical source is present and patched
+            if not (hi_class_source / "source" / "background.c").exists():
+                print_status(f"  ✗ Vendored hi_class source missing: {hi_class_source}", "ERROR")
+                print_status("    The repository ships hi_class as vendored files; restore the tree", "ERROR")
+                return False
+            if "tep_mode" not in (hi_class_source / "source" / "background.c").read_text():
+                print_status("  ✗ Vendored hi_class source lacks tep_mode — tree is corrupted or reverted", "ERROR")
+                return False
+            if "gravity_model_smg == tep" not in (hi_class_source / "gravity_smg" / "gravity_functions_smg.c").read_text():
+                print_status("  ✗ Vendored hi_class source lacks gravity_model=tep closure — tree is corrupted or reverted", "ERROR")
+                return False
+            print_status("  ✓ Vendored patched source verified (tep_mode + closure present)", "SUCCESS")
+            print_status("    Canonical: upstream 50f447c + native + closure patches", "INFO")
+
+            # Compatibility fixes (numpy/cython) are pre-applied in the vendored
+            # tree; these replacements are idempotent no-ops retained as a safety net.
+            classy_pyx = hi_class_source / "python" / "classy.pyx"
+            if classy_pyx.exists():
+                content = classy_pyx.read_text()
+                content = content.replace("ctypedef np.float_t DTYPE_t", "ctypedef np.float64_t DTYPE_t")
+                content = content.replace("ctypedef np.int_t DTYPE_i", "ctypedef np.int64_t DTYPE_i")
+                classy_pyx.write_text(content)
+
+            setup_py = hi_class_source / "python" / "setup.py"
+            if setup_py.exists():
+                content = setup_py.read_text()
+                old_directive = "classy_ext.cython_directives = {'language_level': \"3\" if sys.version_info.major>=3 else \"2\"}"
+                new_directive = '''# Fix Cython compatibility with newer versions
 classy_ext.cython_directives = {'language_level': "3"}
 
 # Use cythonize explicitly with proper options
@@ -817,75 +784,58 @@ classy_ext = cythonize(
     compiler_directives={'language_level': "3"},
     force=True
 )[0]'''
+                if old_directive in content:
                     content = content.replace(old_directive, new_directive)
-                    # Remove duplicate sys import if present
                     content = content.replace("import sys\nclassy_ext.cython_directives", "classy_ext.cython_directives")
                     setup_py.write_text(content)
-                    print_status("      ✓ Patched setup.py for Cython compatibility", "INFO")
-                
-                # First compile the C code using make
-                print_status("    Building C library...", "PROCESS")
-                make_cmd = ["make", "clean"]
-                subprocess.run(make_cmd, cwd=hi_class_source, capture_output=True)
-                
-                make_cmd = ["make", "libclass.a"]
-                result = subprocess.run(
-                    make_cmd,
-                    cwd=hi_class_source,
-                    capture_output=True,
-                    text=True,
-                    timeout=300
-                )
-                
-                if result.returncode != 0:
-                    print_status(f"  ✗ Make compilation failed", "ERROR")
-                    print_status(f"    Error: {result.stderr[:200]}", "ERROR")
-                    return False
-                
-                print_status("    ✓ C library built", "SUCCESS")
-                
-                # Install Python wrapper
-                print_status("    Installing Python wrapper...", "PROCESS")
-                install_cmd = [sys.executable, "-m", "pip", "install", "-e", ".", "--no-build-isolation"]
-                
-                result = subprocess.run(
-                    install_cmd,
-                    cwd=hi_class_source / "python",
-                    capture_output=True,
-                    text=True,
-                    timeout=120
-                )
-                
-                if result.returncode != 0:
-                    print_status(f"  ✗ Installation failed", "ERROR")
-                    return False
-                
-                print_status("  ✓ hi_class installed successfully", "SUCCESS")
-                
-                # Move to external directory for persistence
-                final_dir = install_dir / "hi_class"
-                if final_dir.exists():
-                    shutil.rmtree(final_dir)
-                shutil.move(str(hi_class_source), str(final_dir))
-                
-                print_status(f"  ✓ Installed to: {final_dir}", "SUCCESS")
-                
-                # Verify installation
-                try:
-                    import classy
-                    print_status("  ✓ hi_class import verified", "SUCCESS")
-                    return True
-                except ImportError as e:
-                    print_status(f"  ✗ Import verification failed: {e}", "ERROR")
-                    return False
-                
+
+            # Compile the C library in place
+            print_status("  Compiling hi_class (this may take 2-5 minutes)...", "PROCESS")
+            build_dir = hi_class_source / "build"
+            if build_dir.exists():
+                shutil.rmtree(build_dir)
+
+            subprocess.run(["make", "clean"], cwd=hi_class_source, capture_output=True)
+            result = subprocess.run(
+                ["make", "libclass.a"],
+                cwd=hi_class_source,
+                capture_output=True,
+                text=True,
+                timeout=600,
+            )
+            if result.returncode != 0:
+                print_status("  ✗ Make compilation failed", "ERROR")
+                print_status(f"    Error: {result.stderr[:200]}", "ERROR")
+                return False
+            print_status("  ✓ C library built", "SUCCESS")
+
+            # Install Python wrapper
+            print_status("  Installing Python wrapper...", "PROCESS")
+            result = subprocess.run(
+                [sys.executable, "-m", "pip", "install", "-e", ".", "--no-build-isolation"],
+                cwd=hi_class_source / "python",
+                capture_output=True,
+                text=True,
+                timeout=300,
+            )
+            if result.returncode != 0:
+                print_status("  ✗ Python wrapper installation failed", "ERROR")
+                print_status(f"    Error: {result.stderr[:200]}", "ERROR")
+                return False
+
+            # Strict verification: live tep_mode computation from the pinned build
+            if self._verify_patched_hi_class():
+                print_status("  ✓ hi_class built and tep_mode computation verified", "SUCCESS")
+                return True
+            print_status("  ✗ Build completed but tep_mode verification failed", "ERROR")
+            return False
+
         except subprocess.TimeoutExpired:
             print_status("  ✗ Installation timed out", "ERROR")
             return False
         except Exception as e:
             print_status(f"  ✗ Installation error: {e}", "ERROR")
             return False
-
 
 if __name__ == "__main__":
     step = Step00bInstall()

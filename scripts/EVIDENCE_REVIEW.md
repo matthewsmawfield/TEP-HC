@@ -51,3 +51,49 @@ Tests (no production inference or remote access):
 ```sh
 python -m unittest discover -s tests -p test_evidence_review.py -v
 ```
+
+## epsilon_T prior-domain asymmetry (identified 26 December 2026, audit of the December invocations)
+
+The patched solver rejects negative `epsilon_T` by design:
+`tep_background_init` raises `TEP error: epsilon_T must be non-negative`
+for every `epsilon_T < 0` before any cosmological computation. This was
+reproduced directly: three recorded failed evaluation points
+(`epsilon_T` = -0.0176, -0.0112, -0.0126) return `model_returned_minus_inf`
+on re-evaluation, while the identical parameter vectors with the sign flipped
+or zero evaluate finitely.
+
+The evidence configuration `data/cobaya/tep_native_mcmc_ttteee.yaml` samples
+`epsilon_T` uniformly on [-1, 1]. Because the negative half of the prior
+volume therefore has identically zero likelihood, it contributes nothing to
+the evidence integral. The consequences are exact, not approximate:
+
+- The evidence computed over [-1, 1] is exactly one half of the evidence
+  over the physical domain [0, 1], so the reported lnZ for the TEP run is
+  exactly ln 2 = 0.693 below the physical-domain value. The domain-corrected
+  comparison is Delta lnZ_corrected = (lnZ_TEP + ln 2) - lnZ_LCDM, with no
+  additional uncertainty (the correction is a deterministic volume ratio).
+  This correction must be stated alongside any quoted Bayes factor.
+- The high rate of `model_returned_minus_inf` evaluations in the TEP run
+  (~42.7k of ~487k across the December invocations, versus 4 in the LCDM
+  run) is dominated by this domain veto: 71% of failures sit at
+  |epsilon_T| < 0.02 purely because late-stage sampling is concentrated
+  near the posterior, and the failures at small amplitude are almost
+  exclusively negative-epsilon vetoes, not numerical breakdowns.
+- Failures at epsilon_T > 0.1 (~16.5% of failures) are genuine numerical
+  breakdown of the solver in a region that is astronomically excluded in
+  any case: at epsilon_T = +0.0126 the likelihood is already
+  logL = -29849 versus -1213 at the fiducial point, so the posterior mass
+  above epsilon_T ~ 0.02 is nil and the breakdown region cannot materially
+  bias the evidence in either direction.
+- The negative-epsilon veto does not bias the posterior or the evidence
+  shape within the physical domain: rejection exactly encodes the model's
+  own restriction. Nested-sampling compression proceeds on the correct
+  prior measure.
+
+Recommended follow-up for future runs (do not alter the yaml while a run
+using it is in flight — the provenance hash is taken from the file bytes at
+startup): sample epsilon_T on a non-negative range so that no volume is
+wasted and the ln2 correction becomes unnecessary, and record the physical
+justification (the drift sign fixed by the observed redshift direction) in
+the configuration comments. A restarted-from-scratch run is not required
+for the current comparison because the correction is exact.

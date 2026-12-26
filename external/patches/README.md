@@ -28,9 +28,19 @@ Two patches, applied in sequence to vanilla [hi_class](https://github.com/miguel
 
 ## Application
 
-Both patches are applied automatically by `scripts/steps/step_00b_install.py` during hi_class installation.
+Since 26 December 2026 the patched tree is **vendored directly** in the
+repository at `external/hi_class/hi_class` (upstream base `50f447c` + both
+patches + numpy/cython build-compatibility fixes), and
+`scripts/steps/step_00b_install.py` builds it in place. This replaced the
+former clone-and-patch installer after upstream force-pushed its history: the
+original submodule pin ceased to exist upstream and the patches no longer
+applied to current upstream `master`, so a fresh clone could no longer
+bootstrap the pipeline at all. The vendored tree is now the canonical build
+source; these patch files remain the authoritative record of the TEP
+modifications relative to upstream base `50f447c` (both verified to apply
+cleanly, in order, to that base).
 
-Manual apply (from a vanilla hi_class clone root, in order):
+Manual apply (from a vanilla hi_class clone at base commit `50f447c`, in order):
 
 ```bash
 patch -p1 -i /path/to/TEP-HC/external/patches/hiclass_tep_native.patch

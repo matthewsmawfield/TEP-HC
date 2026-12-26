@@ -49,3 +49,19 @@ manuscripts/
 # Cleanup / hygiene rules
 .pytest_cache/
 .venv*/
+
+!results/
+!results/**
+
+# Vendored patched hi_class: build products and run outputs (source is canonical)
+external/hi_class/hi_class/build/
+external/hi_class/hi_class/libclass.a
+external/hi_class/hi_class/output/
+external/hi_class/hi_class/python/build/
+external/hi_class/hi_class/python/dist/
+external/hi_class/hi_class/python/classy.egg-info/
+external/hi_class/hi_class/python/classy.cpp
+external/hi_class/hi_class/**/*.so
+external/hi_class/hi_class/**/*.o
+external/hi_class/hi_class/**/*.pyc
+external/hi_class/hi_class/**/__pycache__/
