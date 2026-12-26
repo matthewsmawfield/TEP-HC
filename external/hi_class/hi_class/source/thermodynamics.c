@@ -2311,6 +2311,10 @@ int thermodynamics_reionization_evolve_with_tau(
 
   tau_sup=ptw->reionization_optical_depth;
 
+  class_test(isnan(tau_sup),
+             pth->error_message,
+             "reionization optical depth tau_sup is NaN at upper redshift bound z_sup = %e",z_sup);
+
   class_test(tau_sup < pth->tau_reio,
              pth->error_message,
              "parameters are such that reionization cannot start after z_start_max");
@@ -2375,6 +2379,10 @@ int thermodynamics_reionization_evolve_with_tau(
              pth->error_message);
 
   tau_inf=ptw->reionization_optical_depth;
+
+  class_test(isnan(tau_inf),
+             pth->error_message,
+             "reionization optical depth tau_inf is NaN at lower redshift bound z_inf = %e",z_inf);
 
   class_test(tau_inf > pth->tau_reio,
              pth->error_message,
@@ -2449,6 +2457,10 @@ int thermodynamics_reionization_evolve_with_tau(
                pth->error_message);
 
     tau_mid=ptw->reionization_optical_depth;
+
+    class_test(isnan(tau_mid),
+               pth->error_message,
+               "reionization optical depth tau_mid is NaN at intermediate redshift z_mid = %e",z_mid);
 
     /* trial */
     if (tau_mid > pth->tau_reio) {

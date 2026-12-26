@@ -142,9 +142,11 @@ class_precision_parameter(thermo_Nz_log,int,5000)
 class_type_parameter(thermo_evolver,int,enum evolver_type,ndf15)
 /**
  * Tolerance of the relative value of integral during thermodynamical integration
- * (used by both evolvers)
+ * (used by both evolvers). Pinned to 1.0e-8 (tightened from vanilla CLASS 1.0e-6)
+ * to prevent ndf15 integrator instability during reionization bracket shooting
+ * (z_sup=46 down to 0) on modified backgrounds.
  */
-class_precision_parameter(tol_thermo_integration,double,1.0e-6)
+class_precision_parameter(tol_thermo_integration,double,1.0e-8)
 /**
  * Only relevant for rk evolver: the default integration step is given
  * by this number multiplied by the timescale defined in

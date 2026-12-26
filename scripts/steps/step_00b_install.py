@@ -823,6 +823,14 @@ classy_ext = cythonize(
                 print_status(f"    Error: {result.stderr[:200]}", "ERROR")
                 return False
 
+            # Ensure build products reside under hi_class/build/lib.* for Cobaya's classy loader
+            py_build_libs = sorted((hi_class_source / "python" / "build").glob("lib.*"))
+            if py_build_libs:
+                target_build = hi_class_source / "build"
+                target_build.mkdir(exist_ok=True)
+                for bl in py_build_libs:
+                    shutil.copytree(str(bl), str(target_build / bl.name), dirs_exist_ok=True)
+
             # Strict verification: live tep_mode computation from the pinned build
             if self._verify_patched_hi_class():
                 print_status("  ✓ hi_class built and tep_mode computation verified", "SUCCESS")
