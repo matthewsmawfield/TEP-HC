@@ -69,22 +69,32 @@ the evidence integral. The consequences are exact, not approximate:
 
 - The evidence computed over [-1, 1] is exactly one half of the evidence
   over the physical domain [0, 1], so the reported lnZ for the TEP run is
-  exactly ln 2 = 0.693 below the physical-domain value. The domain-corrected
-  comparison is Delta lnZ_corrected = (lnZ_TEP + ln 2) - lnZ_LCDM, with no
-  additional uncertainty (the correction is a deterministic volume ratio).
-  This correction must be stated alongside any quoted Bayes factor.
+  exactly ln 2 = 0.693147 below the physical-domain value. The converged
+  evidence pair gives LCDM lnZ = -1232.799 +/- 0.383 and TEP lnZ =
+  -1238.409 +/- 0.310, so the as-sampled difference is Delta lnZ =
+  -5.610 +/- 0.493 (log10 BF = -2.436). Applying the exact deterministic
+  volume ratio gives Delta lnZ_corrected = (lnZ_TEP + ln 2) - lnZ_LCDM =
+  -4.916 +/- 0.493 (log10 BF = -2.135), with no additional uncertainty.
+  This correction must be stated alongside any quoted Bayes factor and is
+  recorded explicitly in `results/evidence_comparison.json`.
 - The high rate of `model_returned_minus_inf` evaluations in the TEP run
-  (~42.7k of ~487k across the December invocations, versus 4 in the LCDM
-  run) is dominated by this domain veto: 71% of failures sit at
-  |epsilon_T| < 0.02 purely because late-stage sampling is concentrated
-  near the posterior, and the failures at small amplitude are almost
-  exclusively negative-epsilon vetoes, not numerical breakdowns.
-- Failures at epsilon_T > 0.1 (~16.5% of failures) are genuine numerical
-  breakdown of the solver in a region that is astronomically excluded in
-  any case: at epsilon_T = +0.0126 the likelihood is already
-  logL = -29849 versus -1213 at the fiducial point, so the posterior mass
-  above epsilon_T ~ 0.02 is nil and the breakdown region cannot materially
-  bias the evidence in either direction.
+  (46,747 of 500,834 logged evaluations across all four TEP invocations,
+  versus 4 of 78,928 in the LCDM invocation) is dominated by this domain
+  veto: 38,238 of 46,747 (81.8%) across all TEP invocations are exact
+  negative-epsilon vetoes, and 33,526 of 46,747 (71.7%) sit at
+  |epsilon_T| < 0.02 (of which 33,336 are negative-epsilon vetoes) purely
+  because late-stage sampling concentrates near the posterior. In the final
+  converged TEP invocation (`0cacd83587b04e129697603d1aec4b4d`; 13,137
+  total evaluations, 12,210 finite, 927 `model_returned_minus_inf`),
+  924 of 927 (99.7%) are negative-epsilon vetoes, leaving only 3
+  positive-amplitude failures in 13,137 evaluations.
+- Failures at epsilon_T > 0.1 (7,545 of 46,747, or 16.1% of all TEP
+  non-finite evaluations) are genuine numerical breakdown of the solver in
+  a region that is astronomically excluded in any case: at
+  epsilon_T = +0.0126 the likelihood is already logL = -29849 versus -1213
+  at the fiducial point, so the posterior mass above epsilon_T ~ 0.02 is
+  nil and the breakdown region cannot materially bias the evidence in
+  either direction.
 - The negative-epsilon veto does not bias the posterior or the evidence
   shape within the physical domain: rejection exactly encodes the model's
   own restriction. Nested-sampling compression proceeds on the correct

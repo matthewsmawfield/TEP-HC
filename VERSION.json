@@ -1,11 +1,11 @@
 {
-  "version": "0.9",
+  "version": "0.10",
   "codename": "Cambridge",
-  "date": "2026-12-15",
+  "date": "2026-12-27",
   "author": "Matthew Lukin Smawfield",
   "description": "hi_class EFT mapping and Planck MCMC constraints for TEP",
   "status": "Preprint",
   "paper": "18",
   "doi": "10.5281/zenodo.20572722",
-  "previous_version": "0.8"
+  "previous_version": "0.9"
 }

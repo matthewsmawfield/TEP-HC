@@ -65,3 +65,9 @@ external/hi_class/hi_class/**/*.so
 external/hi_class/hi_class/**/*.o
 external/hi_class/hi_class/**/*.pyc
 external/hi_class/hi_class/**/__pycache__/
+
+# Large runtime nested-sampling log
+logs/evidence_tep_ttteee.log
+
+# Local runtime checkpoints & failed runs (outside results/)
+archive/

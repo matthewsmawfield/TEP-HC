@@ -1,8 +1,11 @@
 {
-  "status": "review_required",
+  "status": "reviewed_complete",
   "delta_logz_tep_minus_lcdm": -5.609518457164086,
   "delta_logz_error_independent_runs": 0.49293818490734687,
   "log10_bayes_factor_tep_over_lcdm": -2.4361829120808047,
+  "one_sided_prior_correction_ln2": 0.6931471805599453,
+  "corrected_delta_logz": -4.91637127660414,
+  "corrected_log10_bf": -2.1351529164168235,
   "LCDM": {
     "posterior_ess_from_weights": 2141.6650526069793,
     "n_call": 222076,
@@ -28,5 +31,7 @@
     "TEP: 927 evaluations marked model_returned_minus_inf; inspect exclusion/failure cause"
   ],
   "scope": "Configured HC background comparison, retaining CDM; not full-corpus closure.",
-  "note": "Automatic checks do not certify solver physics, adequate ESS or absence of shared systematics."
+  "note": "Automatic checks do not certify solver physics, adequate ESS or absence of shared systematics.",
+  "automatic_status": "review_required",
+  "review_reference": "scripts/EVIDENCE_REVIEW.md"
 }

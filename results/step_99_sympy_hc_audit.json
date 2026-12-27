@@ -1,0 +1,34 @@
+{
+  "timestamp": "2026-12-27T13:54:28.279960+00:00",
+  "paper": "TEP-HC (Paper 18)",
+  "all_passed": true,
+  "audits": {
+    "audit_1_bellini_sawicki_eft_discriminant": {
+      "alpha_M": "-2*alpha_A",
+      "alpha_B": "2*alpha_A",
+      "alpha_T": 0,
+      "alpha_K": "alpha_A**2*w_c",
+      "no_ghost_D": "alpha_A**2*(w_c + 6)",
+      "D_at_wc_minus5": "alpha_A**2",
+      "D_at_wc_700": "706*alpha_A**2",
+      "verified": true
+    },
+    "audit_2_baryon_photon_sound_speed": {
+      "c_s_formula": "c/sqrt(3*R + 3)",
+      "c_s_radiation_limit": "sqrt(3)*c/3",
+      "c_s_z0": "c/sqrt(9*Omega_b/(4*Omega_gamma) + 3)",
+      "verified": true
+    },
+    "audit_3_sound_horizon_integral": {
+      "dr_s_dz_highz": "sqrt(3)*c/(3*H_0*sqrt(Omega_r)*(z + 1)**2)",
+      "r_s_analytic": "sqrt(3)*c/(3*H_0*sqrt(Omega_r)*(z_star + 1))",
+      "verified": true
+    },
+    "audit_4_effective_gravitational_coupling": {
+      "G_eff_over_G": "(w_c + 8)/(w_c + 6)",
+      "high_boost_limit": 1,
+      "production_wc700_ratio": "354/353",
+      "verified": true
+    }
+  }
+}

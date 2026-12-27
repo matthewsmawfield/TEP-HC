@@ -23,9 +23,9 @@ cobaya-install planck_2018_lowl.TT planck_2018_lowl.EE \
 <p>The native conformal modification is implemented directly in hi_class <code>source/background.c</code>, controlled by the <code>.ini</code> flags <code>tep_mode</code>, <code>epsilon_T</code>, <code>z_T</code>, <code>n_T</code>. The relevant functions are:</p>
 
 <ol>
-    <li><code>tep_f_transition(pba, z)</code>: returns the suppression factor $S(z) = \exp[-(z/z_T)^{n_T}]$; the full transition is $f_T(z) = \ln(1+z)\,S(z)$ (see <code>core/cosmology.py:f_T</code>).</li>
-    <li><code>tep_gamma_factor(pba, z)</code>: returns the exact covariant conformal factor $A(z) = \exp[\epsilon_T \ln(1+z)\,S(z)]$ (not linearised).</li>
-    <li>The Hubble rate and its conformal-time derivative are mathematically mapped using the exact HC conformal-frame mapping $M(z) = A/(1-\alpha_A)$ in <code>background_functions</code> and in the initial-Hubble setter, explicitly evaluating the static conformal geometry.</li>
+ <li><code>tep_f_transition(pba, z)</code>: returns the suppression factor $S(z) = \exp[-(z/z_T)^{n_T}]$; the full transition is $f_T(z) = \ln(1+z)\,S(z)$ (see <code>core/cosmology.py:f_T</code>).</li>
+ <li><code>tep_gamma_factor(pba, z)</code>: returns the exact covariant conformal factor $A(z) = \exp[\epsilon_T \ln(1+z)\,S(z)]$ (not linearised).</li>
+ <li>The Hubble rate and its conformal-time derivative are mathematically mapped using the exact HC conformal-frame mapping $M(z) = A/(1-\alpha_A)$ in <code>background_functions</code> and in the initial-Hubble setter, explicitly evaluating the static conformal geometry.</li>
 </ol>
 
 <p><em>Implementation note (corrected bug).</em> An earlier build used $f_T = 1 - \exp[-(z/z_T)^{n_T}]$ (the complement of the suppression function). This incorrectly inverted the scalar field profile, erroneously mapping the peak kinetic energy to the early universe rather than intermediate redshifts, which logically corrupted the acoustic integration. In addition, the post-processing step that read the spectra used a hard-coded output index and could silently load a stale file from an earlier run. Both issues are fixed: the transition function now uses the shared TEP-C0 implementation (<code>core/cosmology.py</code>), correctly matching the field profile to the Pantheon+ apparent acceleration, and the analysis resolves the most recent hi_class output deterministically. <em>Sign convention (TEP disformal metric):</em> the distance integrand is multiplied by $A(z)$ for null-geodesic propagation in the conformal frame. The legacy SMG alpha-function stub (<code>smg_tep_*</code>) has been retired; production physics lives in the patched <code>background.c</code> (<code>external/patches/hiclass_tep_native.patch</code>).</p>
@@ -97,10 +97,10 @@ cobaya-install planck_2018_lowl.TT planck_2018_lowl.EE \
 <p>In a generalized Horndeski treatment, the solver enforces the following physical stability conditions:</p>
 
 <ol>
-    <li>$c_s^2 \ge 0$ (no gradient instabilities)</li>
-    <li>$D = \alpha_K + \frac{3}{2}\alpha_B^2 \ge 0$ (no ghosts)</li>
-    <li>$|\alpha_M|$ bounded (sub-luminal Planck-mass running)</li>
-    <li>$\alpha_T \approx 0$ (gravitational wave speed constraints)</li>
+ <li>$c_s^2 \ge 0$ (no gradient instabilities)</li>
+ <li>$D = \alpha_K + \frac{3}{2}\alpha_B^2 \ge 0$ (no ghosts)</li>
+ <li>$|\alpha_M|$ bounded (sub-luminal Planck-mass running)</li>
+ <li>$\alpha_T \approx 0$ (gravitational wave speed constraints)</li>
 </ol>
 
 <p>For the conformal modification implemented here, the EFT parameters map strictly to the dynamical background derivative $\alpha_A$:</p>
@@ -131,14 +131,20 @@ cobaya-install planck_2018_lowl.TT planck_2018_lowl.EE \
 
 <h4>A.5a Origin of the Closure and its Stability Boundary</h4>
 
-<p>For the $B(\phi)=0$ sector, the exact Weyl image of a generalized kinetic function is $$G_2(\phi,\tilde X)=A^{-4}P(A^2\tilde X,\phi)-6M_{\rm Pl}^2A^{-2}\left(\frac{d\ln A}{d\phi}\right)^2\tilde X,\qquad G_4=\frac{M_{\rm Pl}^2}{2A^2}.$$ Nonlinear dependence on $\tilde X$ is retained. The production HC solver evaluates the following linear-in-$\tilde X$ effective template, with the background coefficient $Z_E$ assigned from the kinetic-response comparison; it is exact for the canonical scalar but is not the complete nonlinear master-action image:</p>
+<p>For the $B(\phi)=0$ sector, the exact Weyl image of a generalized kinetic function is</p>
+<div class="equation">
+$$G_2(\phi,\tilde X)=A^{-4}P(A^2\tilde X,\phi)-6M_{\rm Pl}^2A^{-2}\left(\frac{d\ln A}{d\phi}\right)^2\tilde X,\qquad G_4=\frac{M_{\rm Pl}^2}{2A^2}.$$
+</div>
+<p>Nonlinear dependence on $\tilde X$ is retained. The production HC solver evaluates the following linear-in-$\tilde X$ effective template, with the background coefficient $Z_E$ assigned from the kinetic-response comparison; it is exact for the canonical scalar but is not the complete nonlinear master-action image:</p>
 
 <div class="equation">
 \begin{equation} \label{eq:a5_jordan_action}
-S_J = \int d^{4}x\,\sqrt{-\tilde g}\left[\frac{F(\phi)}{2}\tilde R + W(\phi)\tilde X - U(\phi)\right],\qquad
-F(\phi) = M_{\rm Pl}^{2}A^{-2},\quad
+\begin{aligned}
+S_J &= \int d^{4}x\,\sqrt{-\tilde g}\left[\frac{F(\phi)}{2}\tilde R + W(\phi)\tilde X - U(\phi)\right], \\
+F(\phi) &= M_{\rm Pl}^{2}A^{-2},\quad
 W(\phi) = A^{-2}\left(Z_E - \frac{6M_{\rm Pl}^{2}A_{,\phi}^{2}}{A^{2}}\right),\quad
 U(\phi) = A^{-4}V,
+\end{aligned}
 \end{equation}
 </div>
 

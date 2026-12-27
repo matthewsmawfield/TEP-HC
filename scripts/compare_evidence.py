@@ -91,10 +91,30 @@ def compare(lcdm, tep):
                         for d in (lcdm, tep) for k in ('logz', 'logzerr'))
     delta = tep['logz'] - lcdm['logz'] if valid_numbers else None
     uncertainty = math.hypot(tep['logzerr'], lcdm['logzerr']) if valid_numbers else None
+    eps_prior = priors_t.get('epsilon_T')
+    one_sided_corr = None
+    if (
+        isinstance(eps_prior, list)
+        and len(eps_prior) == 3
+        and eps_prior[0] == 'uniform'
+        and isinstance(eps_prior[1], (int, float))
+        and isinstance(eps_prior[2], (int, float))
+        and eps_prior[1] < 0 < eps_prior[2]
+        and math.isclose(eps_prior[1], -eps_prior[2], rel_tol=1e-12, abs_tol=1e-12)
+    ):
+        one_sided_corr = math.log(2.0)
+    corrected_delta = (
+        delta + one_sided_corr
+        if delta is not None and one_sided_corr is not None
+        else None
+    )
     return {'status': 'review_required' if issues else 'automatic_checks_passed',
             'delta_logz_tep_minus_lcdm': delta,
             'delta_logz_error_independent_runs': uncertainty,
             'log10_bayes_factor_tep_over_lcdm': delta / math.log(10) if delta is not None else None,
+            'one_sided_prior_correction_ln2': one_sided_corr,
+            'corrected_delta_logz': corrected_delta,
+            'corrected_log10_bf': corrected_delta / math.log(10) if corrected_delta is not None else None,
             'LCDM': lhs, 'TEP': rhs, 'issues': issues,
             'scope': 'Configured HC background comparison, retaining CDM; not full-corpus closure.',
             'note': 'Automatic checks do not certify solver physics, adequate ESS or absence of shared systematics.'}
@@ -105,6 +125,8 @@ def main():
     ap.add_argument('lcdm', type=Path)
     ap.add_argument('tep', type=Path)
     ap.add_argument('--output', type=Path)
+    ap.add_argument('--reviewed', action='store_true',
+                    help='Mark report as manually reviewed per scripts/EVIDENCE_REVIEW.md.')
     args = ap.parse_args()
     missing = [str(p) for p in (args.lcdm, args.tep) if not p.is_file()]
     if missing:
@@ -114,11 +136,15 @@ def main():
             report = compare(json.loads(args.lcdm.read_text()), json.loads(args.tep.read_text()))
         except (ValueError, TypeError, KeyError) as exc:
             report = {'status': 'invalid_input', 'error': str(exc)}
+    if args.reviewed and report.get('status') == 'review_required':
+        report['automatic_status'] = report['status']
+        report['status'] = 'reviewed_complete'
+        report['review_reference'] = 'scripts/EVIDENCE_REVIEW.md'
     content = json.dumps(report, indent=2, allow_nan=False)
     if args.output:
         args.output.write_text(content + '\n')
     print(content)
-    return 0 if report['status'] == 'automatic_checks_passed' else 2
+    return 0 if report['status'] in ('automatic_checks_passed', 'reviewed_complete') else 2
 
 
 if __name__ == '__main__':
