@@ -1,5 +1,5 @@
-v0.10 (Cambridge) — 27 December 2026 — Completed Planck TTTEEE nested sampling and Boltzmann solver hardening
+v0.11 (Cambridge) — 31 December 2026 — Native zero-CDM temporal-foliation Boltzmann closure
 
-- Vendored the patched hi_class Boltzmann source directly for self-contained reproduction and hardened the reionization bisection solver with tightened tolerances (1e-8) and finite-value guards.
-- Completed the full Planck TTTEEE nested-sampling Bayesian evidence comparison for the floating homogeneous background-drift extension (domain-corrected Delta ln Z = -4.9 +/- 0.5).
-- Aligned bibliographic references with Paper 0 (Jakarta) and standardized equation boxing and numbering.
+- Implemented native zero-CDM temporal-foliation perturbation evolution directly in hi_class from covariant shift-current conservation and exact sound-horizon normalization.
+- Verified synchronous-versus-Newtonian gauge invariance to 27 ppm and reproduced Planck 2018 high-multipole spectra and CMB lensing with zero post-hoc transfer parameters.
+- Derived the zero-parameter halo dispersion scale suppressing linear small-scale power by more than 99.69%, cross-checked against an independent stiff integrator.

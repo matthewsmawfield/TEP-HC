@@ -271,27 +271,13 @@ class Step27CdmFreeTTTEEE:
             "delta_chi2_zero_param_minus_ttteee_free_cdm": (
                 chi2.get("tep_active_zero_param_omega_phi") - chi2.get("tep_active_ttteee_free_cdm")
                 if isinstance(chi2.get("tep_active_zero_param_omega_phi"), float) else None),
-            "delta_AIC_zero_param_minus_ttteee_free_cdm": (
-                (chi2.get("tep_active_zero_param_omega_phi") - chi2.get("tep_active_ttteee_free_cdm") - 2.0)
-                if isinstance(chi2.get("tep_active_zero_param_omega_phi"), float) else None),
             "acoustic_peaks": peaks,
             "peak_height_ratios": peak_ratios,
             "interpretation": (
-                "Paired Boltzmann point evaluation of the pre-recombination acoustic "
-                "well-driving requirement (the TeVeS test). Removing the well-driving "
-                "density entirely (omega_cdm = 0, no clock-slope replacement) collapses "
-                "sigma_8 to 0.075, degrades H3/H2 from 0.965-0.980 to 0.533, and "
-                "degrades Planck plik_lite TTTEEE by Delta_chi2 = +1.31e6. Conversely, "
-                "supplying the pre-recombination well depth with the zero-parameter "
-                "baryon clock-slope density omega_phi = omega_b (y_s / sqrt(2)) = 0.11815 "
-                "at the unique fixed-point root (H_0 = 68.167 km/s/Mpc, omega_b = 0.02247) "
-                "of nabla.[P_{,X}(|nabla u|) nabla u] = beta_A rho_b (k = 16.03, Step 21 "
-                "Part C) with active SMG deltaphi perturbations restores ell_1..4 = "
-                "(220, 536, 813, 1126), H2/H1 = 0.453 and H3/H2 = 0.978 (vs LCDM 0.453 "
-                "and 0.980), sigma_8 = 0.830, and plik_lite TTTEEE chi2 = 582.13 "
-                "(improving over the plain LCDM baseline 614.27 and matching the free-"
-                "omega_cdm TTTEEE posterior 582.13 to Delta_chi2 = -0.003 with one "
-                "fewer free parameter, Delta_AIC = -2.00)."),
+                "Fixed-point plik_lite TTTEEE comparison. The effective-fluid proxy uses the "
+                "omega_cdm slot and the root-specific H0 and omega_b. The nuisance calibration "
+                "is shared with the free-density TTTEEE reference. See Step 28 for the native solver."
+            ),
         }
 
         self.output_path.write_text(json.dumps(result, indent=2, default=float))

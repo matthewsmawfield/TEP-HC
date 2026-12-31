@@ -162,6 +162,17 @@ struct background
   double tep_beta_coupling; /**< TEP conformal coupling strength beta = d lnA / d phi_c for the canonical EFT field (default 1: phi_c = ln A) */
   double tep_screening_s; /**< TEP environmental screening S_Sigma: scalar gravitational mixing suppressed by S (bra_s -> -2 S, kin_ss -> 7 S^2). Default 1 = unscreened */
   double tep_kin_boost; /**< TEP scalar kinetic boost K: kin_ss -> 7 (S K)^2. Large K decouples the scalar (physical P(X) screening). Default 1 */
+  short tep_clock_well_mode; /**< enable native zero-CDM TEP temporal-foliation clock-well sector */
+  short tep_clock_well_slaved; /**< diagnostic ablation: instantaneous baryon-slaved delta_phi=delta_b null */
+  double tep_clock_well_k_tb; /**< two-branch action crossover constant k (default 16.029941621656565) */
+  double tep_clock_well_kstar_h; /**< halo-screening crossover wavenumber k_* in h/Mpc (default 1.5) */
+  double tep_clock_well_cs2; /**< explicit clock-well sound speed squared (>=0 overrides k_*; <0 auto-derives) */
+  double tep_clock_well_rs_mpc; /**< optional exact sound-horizon override in Mpc (<=0 solves internal C fixed point) */
+  double Omega0_tep_well; /**< zero-parameter derived clock-well fraction omega_phi / h^2 */
+  double cs2_tep_well_derived; /**< derived clock-well sound speed squared c_{s,phi}^2 */
+  double q_s_tep_well; /**< derived sound-horizon acceleration ratio g_b(r_s)/g_t */
+  double y_s_tep_well; /**< derived two-branch clock-slope response y_s */
+  double K_rms_tep_well; /**< derived 3D Frobenius/RMS spatial Hessian invariant K_sp^RMS */
 
   double wede_Omega_e_regularizer_smg; /** regularize adding a tiny Omega_e */
 
@@ -268,6 +279,7 @@ struct background
   int index_bg_rho_g;         /**< photon density */
   int index_bg_rho_b;         /**< baryon density */
   int index_bg_rho_cdm;       /**< cdm density */
+  int index_bg_rho_tep_well;  /**< native zero-CDM TEP clock-well density */
   int index_bg_rho_idm;       /**< idm density */
   int index_bg_rho_lambda;    /**< cosmological constant density */
   int index_bg_rho_fld;       /**< fluid density */
@@ -525,6 +537,7 @@ struct background
   //@{
 
   short has_cdm;       /**< presence of cold dark matter? */
+  short has_tep_well;  /**< presence of native zero-CDM TEP temporal-foliation clock-well sector? */
   short has_idm;       /**< presence of interacting dark matter with photons, baryons, and idr */
   short has_dcdm;      /**< presence of decaying cold dark matter? */
   short has_dr;        /**< presence of relativistic decay radiation? */

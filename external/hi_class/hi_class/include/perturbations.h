@@ -517,6 +517,8 @@ struct perturbations_vector
   int index_pt_theta_b;   /**< baryon velocity */
   int index_pt_delta_cdm; /**< cdm density */
   int index_pt_theta_cdm; /**< cdm velocity */
+  int index_pt_delta_tep_well; /**< native zero-CDM TEP temporal-foliation density perturbation */
+  int index_pt_theta_tep_well; /**< native zero-CDM TEP temporal-foliation velocity divergence */
   int index_pt_delta_idm; /**< idm density */
   int index_pt_theta_idm; /**< idm velocity */
   int index_pt_delta_dcdm; /**< dcdm density */

@@ -724,7 +724,7 @@ int perturbations_init(
       printf("Computing sources\n");
   }
 
-  class_test((ppt->gauge == synchronous) && (pba->has_cdm == _FALSE_),
+  class_test((ppt->gauge == synchronous) && (pba->has_cdm == _FALSE_) && (pba->has_tep_well == _FALSE_),
              ppt->error_message,
              "In the synchronous gauge, it is not self-consistent to assume no CDM: the later is used to define the initial timelike hypersurface. You can either add a negligible amount of CDM, or switch to newtonian gauge");
 
@@ -3383,6 +3383,8 @@ int perturbations_prepare_k_output(struct background * pba,
       /* Cold dark matter */
       class_store_columntitle(ppt->scalar_titles,"delta_cdm",pba->has_cdm);
       class_store_columntitle(ppt->scalar_titles,"theta_cdm",pba->has_cdm);
+      class_store_columntitle(ppt->scalar_titles,"delta_tep_well",pba->has_tep_well);
+      class_store_columntitle(ppt->scalar_titles,"theta_tep_well",pba->has_tep_well);
       /* Interacting dark matter */
       class_store_columntitle(ppt->scalar_titles,"delta_idm",pba->has_idm);
       class_store_columntitle(ppt->scalar_titles,"theta_idm",pba->has_idm);
@@ -4000,6 +4002,10 @@ int perturbations_vector_init(
     class_define_index(ppv->index_pt_delta_cdm,pba->has_cdm,index_pt,1); /* cdm density */
     class_define_index(ppv->index_pt_theta_cdm,pba->has_cdm && (ppt->gauge == newtonian),index_pt,1); /* cdm velocity */
 
+    /* native zero-CDM TEP temporal-foliation clock-well perturbations */
+    class_define_index(ppv->index_pt_delta_tep_well,pba->has_tep_well,index_pt,1);
+    class_define_index(ppv->index_pt_theta_tep_well,pba->has_tep_well,index_pt,1);
+
     /* idm */
     class_define_index(ppv->index_pt_delta_idm,pba->has_idm,index_pt,1); /* idm density */
     class_define_index(ppv->index_pt_theta_idm,pba->has_idm,index_pt,1); /* idm velocity */
@@ -4472,6 +4478,13 @@ int perturbations_vector_init(
           ppv->y[ppv->index_pt_theta_cdm] =
             ppw->pv->y[ppw->pv->index_pt_theta_cdm];
         }
+      }
+
+      if (pba->has_tep_well == _TRUE_) {
+        ppv->y[ppv->index_pt_delta_tep_well] =
+          ppw->pv->y[ppw->pv->index_pt_delta_tep_well];
+        ppv->y[ppv->index_pt_theta_tep_well] =
+          ppw->pv->y[ppw->pv->index_pt_theta_tep_well];
       }
 
       if (pba->has_idm == _TRUE_) {
@@ -5439,6 +5452,10 @@ int perturbations_initial_conditions(struct precision * ppr,
       rho_m += ppw->pvecback[pba->index_bg_rho_cdm];
     }
 
+    if (pba->has_tep_well == _TRUE_) {
+      rho_m += ppw->pvecback[pba->index_bg_rho_tep_well];
+    }
+
     if (pba->has_idm == _TRUE_) {
       rho_m += ppw->pvecback[pba->index_bg_rho_idm];
     }
@@ -5558,6 +5575,20 @@ int perturbations_initial_conditions(struct precision * ppr,
       if (pba->has_cdm == _TRUE_) {
         ppw->pv->y[ppw->pv->index_pt_delta_cdm] = 3./4.*ppw->pv->y[ppw->pv->index_pt_delta_g]; /* cdm density */
         /* cdm velocity vanishes in the synchronous gauge */
+      }
+
+      /* native zero-CDM TEP temporal-foliation single-clock adiabatic initial conditions */
+      if (pba->has_tep_well == _TRUE_) {
+        if (pba->tep_clock_well_slaved == _TRUE_) {
+          ppw->pv->y[ppw->pv->index_pt_delta_tep_well] = ppw->pv->y[ppw->pv->index_pt_delta_b];
+          ppw->pv->y[ppw->pv->index_pt_theta_tep_well] = ppw->pv->y[ppw->pv->index_pt_theta_b];
+        }
+        else {
+          ppw->pv->y[ppw->pv->index_pt_delta_tep_well] =
+            3./4.*ppw->pv->y[ppw->pv->index_pt_delta_g]*(1. - pba->cs2_tep_well_derived*ktau_two/6.);
+          ppw->pv->y[ppw->pv->index_pt_theta_tep_well] =
+            - k*ktau_three/4.*pba->cs2_tep_well_derived/(4.+3.*pba->cs2_tep_well_derived)*ppr->curvature_ini*s2_squared;
+        }
       }
 
       /* interacting dark matter */
@@ -5822,7 +5853,8 @@ int perturbations_initial_conditions(struct precision * ppr,
         double delta_rho_tot =
           + rho_r * ppw->pv->y[ppw->pv->index_pt_delta_g]
           + ppw->pvecback[pba->index_bg_rho_b]*ppw->pv->y[ppw->pv->index_pt_delta_b]
-          + ppw->pvecback[pba->index_bg_rho_cdm]*ppw->pv->y[ppw->pv->index_pt_delta_cdm];
+          + (pba->has_cdm == _TRUE_ ? ppw->pvecback[pba->index_bg_rho_cdm]*ppw->pv->y[ppw->pv->index_pt_delta_cdm] : 0.)
+          + (pba->has_tep_well == _TRUE_ ? ppw->pvecback[pba->index_bg_rho_tep_well]*ppw->pv->y[ppw->pv->index_pt_delta_tep_well] : 0.);
         if(pba->has_smg == _TRUE_) {
           perturbations_get_h_prime_ic_from_00_smg(pba, ppw, k, eta, delta_rho_tot);
         }
@@ -5859,6 +5891,10 @@ int perturbations_initial_conditions(struct precision * ppr,
         delta_cdm += ppw->pvecback[pba->index_bg_rho_cdm] * ppw->pv->y[ppw->pv->index_pt_delta_cdm];
         rho_cdm += ppw->pvecback[pba->index_bg_rho_cdm];
       }
+      if (pba->has_tep_well == _TRUE_) {
+        delta_cdm += ppw->pvecback[pba->index_bg_rho_tep_well] * ppw->pv->y[ppw->pv->index_pt_delta_tep_well];
+        rho_cdm += ppw->pvecback[pba->index_bg_rho_tep_well];
+      }
       if (pba->has_idm == _TRUE_) {
         delta_cdm += ppw->pvecback[pba->index_bg_rho_idm] * ppw->pv->y[ppw->pv->index_pt_delta_idm];
         rho_cdm += ppw->pvecback[pba->index_bg_rho_idm];
@@ -5880,6 +5916,11 @@ int perturbations_initial_conditions(struct precision * ppr,
 
       velocity_tot = ((4./3.)*(fracg*ppw->pv->y[ppw->pv->index_pt_theta_g]+fracnu*theta_ur) + rho_m_over_rho_r*fracb*ppw->pv->y[ppw->pv->index_pt_theta_b])/(1.+rho_m_over_rho_r);
 
+      if (pba->has_tep_well == _TRUE_) {
+        velocity_tot += rho_m_over_rho_r * (ppw->pvecback[pba->index_bg_rho_tep_well] / rho_m)
+          * ppw->pv->y[ppw->pv->index_pt_theta_tep_well] / (1. + rho_m_over_rho_r);
+      }
+
       if (ppt->has_idm_dr == _TRUE_ ) {
         delta_tot += rho_m_over_rho_r*fracidm*ppw->pv->y[ppw->pv->index_pt_delta_idm]/(1.+rho_m_over_rho_r);
         velocity_tot += rho_m_over_rho_r*fracidm*ppw->pv->y[ppw->pv->index_pt_theta_idm]/(1.+rho_m_over_rho_r);
@@ -5898,6 +5939,11 @@ int perturbations_initial_conditions(struct precision * ppr,
       if (pba->has_cdm == _TRUE_) {
         ppw->pv->y[ppw->pv->index_pt_delta_cdm] -= 3.*a_prime_over_a*alpha;
         ppw->pv->y[ppw->pv->index_pt_theta_cdm] = k*k*alpha;
+      }
+
+      if (pba->has_tep_well == _TRUE_) {
+        ppw->pv->y[ppw->pv->index_pt_delta_tep_well] -= 3.*a_prime_over_a*alpha;
+        ppw->pv->y[ppw->pv->index_pt_theta_tep_well] += k*k*alpha;
       }
 
       if (pba->has_idm == _TRUE_){
@@ -7114,6 +7160,31 @@ int perturbations_total_stress_energy(
       }
     }
 
+    /* native zero-CDM TEP temporal-foliation clock-well contribution */
+    if (pba->has_tep_well == _TRUE_) {
+      double d_tw = (pba->tep_clock_well_slaved == _TRUE_)
+        ? y[ppw->pv->index_pt_delta_b]
+        : y[ppw->pv->index_pt_delta_tep_well];
+      double t_tw = (pba->tep_clock_well_slaved == _TRUE_)
+        ? y[ppw->pv->index_pt_theta_b]
+        : y[ppw->pv->index_pt_theta_tep_well];
+      double rho_tw = ppw->pvecback[pba->index_bg_rho_tep_well];
+
+      ppw->delta_rho += rho_tw * d_tw;
+      ppw->rho_plus_p_theta += rho_tw * t_tw;
+      ppw->delta_p += pba->cs2_tep_well_derived * rho_tw * d_tw;
+      ppw->rho_plus_p_tot += rho_tw;
+
+      if (ppt->has_source_delta_m == _TRUE_) {
+        delta_rho_m += rho_tw * d_tw;
+        rho_m += rho_tw;
+      }
+      if ((ppt->has_source_delta_m == _TRUE_) || (ppt->has_source_theta_m == _TRUE_)) {
+        rho_plus_p_theta_m += rho_tw * t_tw;
+        rho_plus_p_m += rho_tw;
+      }
+    }
+
     /* idm contribution */
     if (pba->has_idm == _TRUE_) {
       ppw->delta_rho += ppw->pvecback[pba->index_bg_rho_idm]*y[ppw->pv->index_pt_delta_idm];
@@ -7934,8 +8005,12 @@ int perturbations_sources(
     if (ppt->gauge == synchronous) {
 
       /* cdm is always on in synchronous gauge, see error message above that checks gauge and has_cdm */
-      if (ppt->has_source_h == _TRUE_)
-        _set_source_(ppt->index_tp_h) = - 2 * y[ppw->pv->index_pt_delta_cdm];
+      if (ppt->has_source_h == _TRUE_) {
+        if (pba->has_cdm == _TRUE_)
+          _set_source_(ppt->index_tp_h) = - 2 * y[ppw->pv->index_pt_delta_cdm];
+        else if (pba->has_tep_well == _TRUE_)
+          _set_source_(ppt->index_tp_h) = - 2 * y[ppw->pv->index_pt_delta_tep_well];
+      }
 
       if (ppt->has_source_h_prime == _TRUE_)
         _set_source_(ppt->index_tp_h_prime) = pvecmetric[ppw->index_mt_h_prime];
@@ -8697,6 +8772,16 @@ int perturbations_print_variables(double tau,
     /* Cold dark matter */
     class_store_double(dataptr, delta_cdm, pba->has_cdm, storeidx);
     class_store_double(dataptr, theta_cdm, pba->has_cdm, storeidx);
+    if (pba->has_tep_well == _TRUE_) {
+      double d_tw_out = y[ppw->pv->index_pt_delta_tep_well];
+      double t_tw_out = y[ppw->pv->index_pt_theta_tep_well];
+      if (ppt->gauge == synchronous) {
+        d_tw_out -= 3. * pvecback[pba->index_bg_H] * pvecback[pba->index_bg_a] * alpha;
+        t_tw_out += k * k * alpha;
+      }
+      class_store_double(dataptr, d_tw_out, _TRUE_, storeidx);
+      class_store_double(dataptr, t_tw_out, _TRUE_, storeidx);
+    }
     /* Interacting dark matter */
     class_store_double(dataptr, delta_idm, pba->has_idm, storeidx);
     class_store_double(dataptr, theta_idm, pba->has_idm, storeidx);
@@ -9407,6 +9492,21 @@ int perturbations_derivs(double tau,
 
       if (ppt->gauge == synchronous) {
         dy[pv->index_pt_delta_cdm] = -metric_continuity; /* cdm density */
+      }
+    }
+
+    /** - ---> native zero-CDM TEP temporal-foliation clock-well sector */
+    if (pba->has_tep_well == _TRUE_) {
+      if (pba->tep_clock_well_slaved == _TRUE_) {
+        dy[pv->index_pt_delta_tep_well] = dy[pv->index_pt_delta_b];
+        dy[pv->index_pt_theta_tep_well] = dy[pv->index_pt_theta_b];
+      }
+      else {
+        dy[pv->index_pt_delta_tep_well] = -(y[pv->index_pt_theta_tep_well] + metric_continuity);
+        dy[pv->index_pt_theta_tep_well] =
+          - a_prime_over_a_matter * y[pv->index_pt_theta_tep_well]
+          + k2 * pba->cs2_tep_well_derived * y[pv->index_pt_delta_tep_well]
+          + metric_euler;
       }
     }
 

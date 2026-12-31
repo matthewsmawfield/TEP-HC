@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-27T13:54:28.279960+00:00",
+  "timestamp": "2026-12-28T22:15:21.990789+00:00",
   "paper": "TEP-HC (Paper 18)",
   "all_passed": true,
   "audits": {
@@ -28,6 +28,22 @@
       "G_eff_over_G": "(w_c + 8)/(w_c + 6)",
       "high_boost_limit": 1,
       "production_wc700_ratio": "354/353",
+      "verified": true
+    },
+    "audit_5_native_foliation_stueckelberg_perturbation_closure": {
+      "Y_tilde_O0": 1,
+      "background_continuity": "rho_bar' + 3 H rho_bar = 0 (exact w_phi = 0)",
+      "perturbation_continuity": "delta_phi' = -theta_phi + 3 Phi'",
+      "perturbation_euler": "theta_phi' = -H theta_phi + k^2 Psi + cs2 k^2 delta_phi",
+      "verified": true
+    },
+    "audit_6_single_clock_adiabatic_ic_and_3d_rms_hessian": {
+      "theta_phi_superhorizon_ic": "Psi_ini*eta*k**2/2",
+      "isocurvature_S_phi_gamma": 0,
+      "K_perp_on_shell": "1/y_s",
+      "K_para_on_shell": "(q_s**2*y_s**3 + 2)/y_s",
+      "K_rms_deep_ir_limit": "sqrt(2)/y_s",
+      "halo_jeans_wavenumber_z0": "k_star",
       "verified": true
     }
   }

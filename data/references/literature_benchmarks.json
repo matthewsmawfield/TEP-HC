@@ -14,10 +14,10 @@
       "source": "SH0ES collaboration"
     },
     "sh0es_tep_corrected": {
-      "label": "SH0ES local, TEP-corrected\n(clock bias removed; Paper 11)",
-      "value": 68.48,
-      "error": 1.47,
-      "source": "Paper 11 (TEP-H0 v0.11), cosmologically constrained expansion likelihood, canonical sigma_v=250 km/s"
+      "label": "SH0ES local, TEP-corrected\n(joint multi-block; Paper 11)",
+      "value": 68.69,
+      "error": 1.45,
+      "source": "Paper 11 (TEP-H0 v0.14), canonical joint multi-block likelihood, canonical sigma_v=250 km/s"
     }
   },
   "planck_theta_s_100_lcdm": {

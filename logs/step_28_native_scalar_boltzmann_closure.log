@@ -1,0 +1,118 @@
+2026-12-29 01:04:41 [INFO] ========================================================================
+2026-12-29 01:04:41 [INFO] Step 28: Native Zero-CDM Temporal-Foliation Einstein-Boltzmann Closure
+2026-12-29 01:04:41 [INFO] ========================================================================
+2026-12-29 01:05:13 [INFO] ========================================================================
+2026-12-29 01:05:13 [INFO] Step 28: Native Zero-CDM Temporal-Foliation Einstein-Boltzmann Closure
+2026-12-29 01:05:13 [INFO] ========================================================================
+2026-12-29 01:05:18 [INFO] Verified zero-CDM guard: omega_cdm > 0 rejected when tep_clock_well_mode = yes
+2026-12-29 01:05:20 [INFO] Gauge invariance [geodesic_cs2_0]: max|dTT/TT|=1.994e-05, max|dPP/PP|=7.967e-05, d_sigma8=1.636e-05
+2026-12-29 01:05:21 [INFO] Gauge invariance [halo_screened_kstar1p5]: max|dTT/TT|=2.673e-05, max|dPP/PP|=7.821e-05, d_sigma8=4.779e-06
+2026-12-29 01:05:30 [PROCESS] Evaluating hi_class scenario: native_zero_cdm_halo_kstar1p5
+2026-12-29 01:05:33 [INFO]   native_zero_cdm_halo_kstar1p5      | plik=   582.060 | lens9=  8.648 | sigma8=0.82472 | H3/H2=0.9779
+2026-12-29 01:05:33 [PROCESS] Evaluating hi_class scenario: native_zero_cdm_hyrec_locked_fp
+2026-12-29 01:05:36 [INFO]   native_zero_cdm_hyrec_locked_fp    | plik=   582.049 | lens9=  8.648 | sigma8=0.82472 | H3/H2=0.9779
+2026-12-29 01:05:36 [PROCESS] Evaluating hi_class scenario: native_zero_cdm_dyadic_k16
+2026-12-29 01:05:38 [INFO]   native_zero_cdm_dyadic_k16         | plik=   582.145 | lens9=  8.674 | sigma8=0.82527 | H3/H2=0.9783
+2026-12-29 01:05:38 [PROCESS] Evaluating hi_class scenario: native_zero_cdm_geodesic_cs2_0
+2026-12-29 01:05:40 [INFO]   native_zero_cdm_geodesic_cs2_0     | plik=   581.948 | lens9=  8.658 | sigma8=0.82997 | H3/H2=0.9779
+2026-12-29 01:05:40 [PROCESS] Evaluating hi_class scenario: ablation_bare_baryons_nocdm
+2026-12-29 01:05:44 [INFO]   ablation_bare_baryons_nocdm        | plik=1982101.876 | lens9=1241.388 | sigma8=0.07767 | H3/H2=0.5275
+2026-12-29 01:05:44 [PROCESS] Evaluating hi_class scenario: ablation_slaved_baryon_null
+2026-12-29 01:05:47 [INFO]   ablation_slaved_baryon_null        | plik=134072.042 | lens9=1025.523 | sigma8=0.11330 | H3/H2=0.6114
+2026-12-29 01:05:47 [PROCESS] Evaluating hi_class scenario: ablation_heuristic_cp2_5e3
+2026-12-29 01:05:50 [INFO]   ablation_heuristic_cp2_5e3         | plik=  1759.302 | lens9=1364.187 | sigma8=0.00626 | H3/H2=0.4749
+2026-12-29 01:05:50 [PROCESS] Evaluating hi_class scenario: proxy_omega_cdm_slot_reference
+2026-12-29 01:05:53 [INFO]   proxy_omega_cdm_slot_reference     | plik=   581.901 | lens9=  8.666 | sigma8=0.83013 | H3/H2=0.9780
+2026-12-29 01:05:53 [PROCESS] Evaluating hi_class scenario: free_omega_cdm_posterior_reference
+2026-12-29 01:05:55 [INFO]   free_omega_cdm_posterior_reference | plik=   582.119 | lens9=  8.660 | sigma8=0.83004 | H3/H2=0.9777
+2026-12-29 01:05:55 [PROCESS] Evaluating full 6-likelihood Cobaya model at genuine omega_cdm = 0.0...
+2026-12-29 01:06:01 [INFO] Full 6-likelihood Cobaya: native zero-CDM chi2 = 2426.933 vs free-omega_cdm 2421.995 (Delta_chi2 = +4.938, Delta_AIC = +2.938)
+2026-12-29 01:06:01 [PROCESS] Running standalone Python stiff Radau ODE Boltzmann cross-verifier...
+2026-12-29 01:06:26 [SUCCESS] Wrote /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-HC/results/step_28_native_scalar_boltzmann_closure.json
+2026-12-29 01:08:13 [INFO] ========================================================================
+2026-12-29 01:08:13 [INFO] Step 28: Native Zero-CDM Temporal-Foliation Einstein-Boltzmann Closure
+2026-12-29 01:08:13 [INFO] ========================================================================
+2026-12-29 01:08:21 [INFO] Verified zero-CDM guard: omega_cdm > 0 rejected when tep_clock_well_mode = yes
+2026-12-29 01:08:22 [INFO] Gauge invariance [geodesic_cs2_0]: max|dTT/TT|=1.994e-05, max|dPP/PP|=7.967e-05, d_sigma8=1.636e-05
+2026-12-29 01:08:23 [INFO] Gauge invariance [halo_screened_kstar1p5]: max|dTT/TT|=2.673e-05, max|dPP/PP|=7.821e-05, d_sigma8=4.779e-06
+2026-12-29 01:08:35 [PROCESS] Evaluating hi_class scenario: native_zero_cdm_halo_kstar1p5
+2026-12-29 01:08:39 [INFO]   native_zero_cdm_halo_kstar1p5      | plik=   582.060 | lens9=  8.648 | sigma8=0.82472 | H3/H2=0.9779
+2026-12-29 01:08:39 [PROCESS] Evaluating hi_class scenario: native_zero_cdm_hyrec_locked_fp
+2026-12-29 01:08:43 [INFO]   native_zero_cdm_hyrec_locked_fp    | plik=   582.049 | lens9=  8.648 | sigma8=0.82472 | H3/H2=0.9779
+2026-12-29 01:08:43 [PROCESS] Evaluating hi_class scenario: native_zero_cdm_dyadic_k16
+2026-12-29 01:08:47 [INFO]   native_zero_cdm_dyadic_k16         | plik=   582.145 | lens9=  8.674 | sigma8=0.82527 | H3/H2=0.9783
+2026-12-29 01:08:47 [PROCESS] Evaluating hi_class scenario: native_zero_cdm_geodesic_cs2_0
+2026-12-29 01:08:50 [INFO]   native_zero_cdm_geodesic_cs2_0     | plik=   581.948 | lens9=  8.658 | sigma8=0.82997 | H3/H2=0.9779
+2026-12-29 01:08:50 [PROCESS] Evaluating hi_class scenario: ablation_bare_baryons_nocdm
+2026-12-29 01:08:55 [INFO]   ablation_bare_baryons_nocdm        | plik=1982101.876 | lens9=1241.388 | sigma8=0.07767 | H3/H2=0.5275
+2026-12-29 01:08:55 [PROCESS] Evaluating hi_class scenario: ablation_slaved_baryon_null
+2026-12-29 01:08:58 [INFO]   ablation_slaved_baryon_null        | plik=134072.042 | lens9=1025.523 | sigma8=0.11330 | H3/H2=0.6114
+2026-12-29 01:08:58 [PROCESS] Evaluating hi_class scenario: ablation_heuristic_cp2_5e3
+2026-12-29 01:09:01 [INFO]   ablation_heuristic_cp2_5e3         | plik=  1759.302 | lens9=1364.187 | sigma8=0.00626 | H3/H2=0.4749
+2026-12-29 01:09:01 [PROCESS] Evaluating hi_class scenario: proxy_omega_cdm_slot_reference
+2026-12-29 01:09:03 [INFO]   proxy_omega_cdm_slot_reference     | plik=   581.901 | lens9=  8.666 | sigma8=0.83013 | H3/H2=0.9780
+2026-12-29 01:09:03 [PROCESS] Evaluating hi_class scenario: free_omega_cdm_posterior_reference
+2026-12-29 01:09:05 [INFO]   free_omega_cdm_posterior_reference | plik=   582.119 | lens9=  8.660 | sigma8=0.83004 | H3/H2=0.9777
+2026-12-29 01:09:05 [PROCESS] Evaluating full 6-likelihood Cobaya model at genuine omega_cdm = 0.0...
+2026-12-29 01:09:21 [INFO] Full 6-likelihood Cobaya (linear, no CDM Halofit): native zero-CDM halo-screened chi2 = 2422.240 vs free-omega_cdm 2422.507 (Delta_chi2 = -0.267, Delta_AIC = -2.267)
+2026-12-29 01:09:21 [INFO] Full 6-likelihood Cobaya (with Halofit): geodesic cs2=0 chi2 = 2421.836 (Delta_chi2 = -0.159, Delta_AIC = -2.159); halo-screened k_*=1.5 chi2 = 2426.933 (Delta_chi2 = +4.938)
+2026-12-29 01:09:21 [PROCESS] Running standalone Python stiff Radau ODE Boltzmann cross-verifier...
+2026-12-29 01:09:52 [SUCCESS] Wrote /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-HC/results/step_28_native_scalar_boltzmann_closure.json
+2026-12-31 02:50:54 [INFO] ========================================================================
+2026-12-31 02:50:54 [INFO] Step 28: Native Zero-CDM Temporal-Foliation Einstein-Boltzmann Closure
+2026-12-31 02:50:54 [INFO] ========================================================================
+2026-12-31 02:50:55 [INFO] Verified zero-CDM guard: omega_cdm > 0 rejected when tep_clock_well_mode = yes
+2026-12-31 02:50:59 [INFO] Gauge invariance [geodesic_cs2_0]: max|dTT/TT|=1.994e-05, max|dPP/PP|=7.967e-05, d_sigma8=1.636e-05
+2026-12-31 02:51:02 [INFO] Gauge invariance [halo_screened_kstar1p5]: max|dTT/TT|=2.673e-05, max|dPP/PP|=7.821e-05, d_sigma8=4.779e-06
+2026-12-31 02:51:21 [PROCESS] Evaluating hi_class scenario: native_zero_cdm_halo_kstar1p5
+2026-12-31 02:51:28 [INFO]   native_zero_cdm_halo_kstar1p5      | plik=   582.060 | lens9=  8.648 | sigma8=0.82472 | H3/H2=0.9779
+2026-12-31 02:51:28 [PROCESS] Evaluating hi_class scenario: native_zero_cdm_hyrec_locked_fp
+2026-12-31 02:51:34 [INFO]   native_zero_cdm_hyrec_locked_fp    | plik=   582.049 | lens9=  8.648 | sigma8=0.82472 | H3/H2=0.9779
+2026-12-31 02:51:34 [PROCESS] Evaluating hi_class scenario: native_zero_cdm_dyadic_k16
+2026-12-31 02:51:40 [INFO]   native_zero_cdm_dyadic_k16         | plik=   582.145 | lens9=  8.674 | sigma8=0.82527 | H3/H2=0.9783
+2026-12-31 02:51:40 [PROCESS] Evaluating hi_class scenario: native_zero_cdm_geodesic_cs2_0
+2026-12-31 02:51:46 [INFO]   native_zero_cdm_geodesic_cs2_0     | plik=   581.948 | lens9=  8.658 | sigma8=0.82997 | H3/H2=0.9779
+2026-12-31 02:51:46 [PROCESS] Evaluating hi_class scenario: ablation_bare_baryons_nocdm
+2026-12-31 02:51:55 [INFO]   ablation_bare_baryons_nocdm        | plik=1982101.876 | lens9=1241.388 | sigma8=0.07767 | H3/H2=0.5275
+2026-12-31 02:51:55 [PROCESS] Evaluating hi_class scenario: ablation_slaved_baryon_null
+2026-12-31 02:52:02 [INFO]   ablation_slaved_baryon_null        | plik=134072.042 | lens9=1025.523 | sigma8=0.11330 | H3/H2=0.6114
+2026-12-31 02:52:02 [PROCESS] Evaluating hi_class scenario: ablation_heuristic_cp2_5e3
+2026-12-31 02:52:08 [INFO]   ablation_heuristic_cp2_5e3         | plik=  1759.302 | lens9=1364.187 | sigma8=0.00626 | H3/H2=0.4749
+2026-12-31 02:52:08 [PROCESS] Evaluating hi_class scenario: proxy_omega_cdm_slot_reference
+2026-12-31 02:52:14 [INFO]   proxy_omega_cdm_slot_reference     | plik=   581.901 | lens9=  8.666 | sigma8=0.83013 | H3/H2=0.9780
+2026-12-31 02:52:14 [PROCESS] Evaluating hi_class scenario: free_omega_cdm_posterior_reference
+2026-12-31 02:52:19 [INFO]   free_omega_cdm_posterior_reference | plik=   582.119 | lens9=  8.660 | sigma8=0.83004 | H3/H2=0.9777
+2026-12-31 02:52:19 [PROCESS] Evaluating full 6-likelihood Cobaya model at genuine omega_cdm = 0.0...
+2026-12-31 02:53:21 [INFO] Full 6-likelihood Cobaya (linear, no CDM Halofit): native zero-CDM halo-screened chi2 = 2422.240 vs free-omega_cdm 2422.507 (Delta_chi2 = -0.267)
+2026-12-31 02:53:21 [INFO] Full 6-likelihood Cobaya (with Halofit): geodesic cs2=0 chi2 = 2421.836 (Delta_chi2 = -0.159); halo-screened k_*=1.5 chi2 = 2426.933 (Delta_chi2 = +4.938)
+2026-12-31 02:53:21 [PROCESS] Running standalone Python stiff Radau ODE Boltzmann cross-verifier...
+2026-12-31 02:53:28 [SUCCESS] Wrote /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-HC/results/step_28_native_scalar_boltzmann_closure.json
+2026-12-31 13:13:25 [INFO] ========================================================================
+2026-12-31 13:13:25 [INFO] Step 28: Native Zero-CDM Temporal-Foliation Einstein-Boltzmann Closure
+2026-12-31 13:13:25 [INFO] ========================================================================
+2026-12-31 13:13:27 [INFO] Verified zero-CDM guard: omega_cdm > 0 rejected when tep_clock_well_mode = yes
+2026-12-31 13:13:27 [INFO] Gauge invariance [geodesic_cs2_0]: max|dTT/TT|=1.994e-05, max|dPP/PP|=7.967e-05, d_sigma8=1.636e-05
+2026-12-31 13:13:28 [INFO] Gauge invariance [halo_screened_kstar1p5]: max|dTT/TT|=2.673e-05, max|dPP/PP|=7.821e-05, d_sigma8=4.779e-06
+2026-12-31 13:13:31 [PROCESS] Evaluating hi_class scenario: native_zero_cdm_halo_kstar1p5
+2026-12-31 13:13:32 [INFO]   native_zero_cdm_halo_kstar1p5      | plik=   582.060 | lens9=  8.648 | sigma8=0.82472 | H3/H2=0.9779
+2026-12-31 13:13:32 [PROCESS] Evaluating hi_class scenario: native_zero_cdm_hyrec_locked_fp
+2026-12-31 13:13:33 [INFO]   native_zero_cdm_hyrec_locked_fp    | plik=   582.049 | lens9=  8.648 | sigma8=0.82472 | H3/H2=0.9779
+2026-12-31 13:13:33 [PROCESS] Evaluating hi_class scenario: native_zero_cdm_dyadic_k16
+2026-12-31 13:13:34 [INFO]   native_zero_cdm_dyadic_k16         | plik=   582.145 | lens9=  8.674 | sigma8=0.82527 | H3/H2=0.9783
+2026-12-31 13:13:34 [PROCESS] Evaluating hi_class scenario: native_zero_cdm_geodesic_cs2_0
+2026-12-31 13:13:35 [INFO]   native_zero_cdm_geodesic_cs2_0     | plik=   581.948 | lens9=  8.658 | sigma8=0.82997 | H3/H2=0.9779
+2026-12-31 13:13:35 [PROCESS] Evaluating hi_class scenario: ablation_bare_baryons_nocdm
+2026-12-31 13:13:37 [INFO]   ablation_bare_baryons_nocdm        | plik=1982101.876 | lens9=1241.388 | sigma8=0.07767 | H3/H2=0.5275
+2026-12-31 13:13:37 [PROCESS] Evaluating hi_class scenario: ablation_slaved_baryon_null
+2026-12-31 13:13:38 [INFO]   ablation_slaved_baryon_null        | plik=134072.042 | lens9=1025.523 | sigma8=0.11330 | H3/H2=0.6114
+2026-12-31 13:13:38 [PROCESS] Evaluating hi_class scenario: ablation_heuristic_cp2_5e3
+2026-12-31 13:13:39 [INFO]   ablation_heuristic_cp2_5e3         | plik=  1759.302 | lens9=1364.187 | sigma8=0.00626 | H3/H2=0.4749
+2026-12-31 13:13:39 [PROCESS] Evaluating hi_class scenario: proxy_omega_cdm_slot_reference
+2026-12-31 13:13:40 [INFO]   proxy_omega_cdm_slot_reference     | plik=   581.901 | lens9=  8.666 | sigma8=0.83013 | H3/H2=0.9780
+2026-12-31 13:13:40 [PROCESS] Evaluating hi_class scenario: free_omega_cdm_posterior_reference
+2026-12-31 13:13:40 [INFO]   free_omega_cdm_posterior_reference | plik=   582.119 | lens9=  8.660 | sigma8=0.83004 | H3/H2=0.9777
+2026-12-31 13:13:40 [PROCESS] Evaluating full 6-likelihood Cobaya model at genuine omega_cdm = 0.0...
+2026-12-31 13:13:52 [INFO] Full 6-likelihood Cobaya (linear, no CDM Halofit): native zero-CDM halo-screened chi2 = 2422.240 vs free-omega_cdm 2422.507 (Delta_chi2 = -0.267)
+2026-12-31 13:13:52 [INFO] Full 6-likelihood Cobaya (with Halofit): geodesic cs2=0 chi2 = 2421.836 (Delta_chi2 = -0.159); halo-screened k_*=1.5 chi2 = 2426.933 (Delta_chi2 = +4.938)
+2026-12-31 13:13:52 [PROCESS] Running standalone Python stiff Radau ODE Boltzmann cross-verifier...
+2026-12-31 13:13:59 [SUCCESS] Wrote /Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-HC/results/step_28_native_scalar_boltzmann_closure.json

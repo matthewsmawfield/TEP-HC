@@ -850,7 +850,9 @@ int gravity_models_get_back_par_smg(
     double Om = ((Om0 - Ome*(1.-pow(a,-3.*w0)))/(Om0 + (1.-Om0)*pow(a,3*w0)) + Ome*(1.-pow(a,-3*w0)));
     double dOm_da = (3*pow(a,-1 - 3*w0)*(-1 + Om0)*(-2*pow(a,3*w0)*(-1 + Om0)*Ome + Om0*Ome + pow(a,6*w0)*(Om0 - 2*Ome + Om0*Ome))*w0)/pow(-(pow(a,3*w0)*(-1 + Om0)) + Om0,2); //from Mathematica
     //I took a_eq = a*rho_r/rho_m, with rho_r = 3*p_tot_wo_smg
-    double a_eq = 3.*a*p_tot/(pvecback[pba->index_bg_rho_b]+pvecback[pba->index_bg_rho_cdm]); //tested!
+    double rho_cdm_or_tep = (pba->has_cdm == _TRUE_ ? pvecback[pba->index_bg_rho_cdm] : 0.)
+      + (pba->has_tep_well == _TRUE_ ? pvecback[pba->index_bg_rho_tep_well] : 0.);
+    double a_eq = 3.*a*p_tot/(pvecback[pba->index_bg_rho_b]+rho_cdm_or_tep); //tested!
     double w = a_eq/(3.*(a+a_eq)) -a/(3.*(1-Om)*Om)*dOm_da;
 
     pvecback[pba->index_bg_rho_smg] = rho_tot*Om/(1.-Om);

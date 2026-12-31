@@ -2374,6 +2374,10 @@ int perturbations_adiabatic_ic_smg(
       ppw->pv->y[ppw->pv->index_pt_theta_b] /= A1_eta_smg/3*(3+dnh);
       if (pba->has_cdm == _TRUE_)
       ppw->pv->y[ppw->pv->index_pt_delta_cdm] /= A1_eta_smg;
+      if (pba->has_tep_well == _TRUE_) {
+        ppw->pv->y[ppw->pv->index_pt_delta_tep_well] /= A1_eta_smg;
+        ppw->pv->y[ppw->pv->index_pt_theta_tep_well] /= A1_eta_smg/3*(3+dnh);
+      }
       if (pba->has_dcdm == _TRUE_)
         ppw->pv->y[ppw->pv->index_pt_delta_dcdm] /= A1_eta_smg;
       if (pba->has_fld == _TRUE_) {

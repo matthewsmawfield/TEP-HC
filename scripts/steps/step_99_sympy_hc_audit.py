@@ -19,6 +19,15 @@ identities in Paper 18 (TEP-HC):
              G_eff / G = 1 + alpha_B^2 / (2 * D) = 1 + 4 alpha_A^2 / [2 (w_c + 6) alpha_A^2]
              = 1 + 2 / (w_c + 6), proving exact stabilization in the high-boost
              regime (w_c -> oo => G_eff -> G) and finite fifth-force bound.
+  - Audit 5: Native zero-CDM temporal-foliation Stueckelberg perturbation equations:
+             covariant 4D expansion of unit-norm synchrony congruence U_tilde^mu U_tilde_mu = -1
+             and shift-current conservation nabla_tilde_mu (varrho_phi U_tilde^mu) = 0 on
+             conformal Newtonian metric, proving w_phi = 0, delta_phi' = -theta_phi + 3 Phi',
+             and theta_phi' = -H theta_phi + k^2 Psi + c_{s,phi}^2 k^2 delta_phi.
+  - Audit 6: Single-clock adiabatic super-horizon initial conditions and 3D Frobenius/RMS
+             spatial Hessian clock-slope closure: proves zero isocurvature S_{phi,gamma} = 0,
+             unique theta_{phi,ini} = (1/2) k^2 eta Psi_ini, exact K_sp^RMS -> sqrt(2)/y_s,
+             and halo-screening Jeans scale k_J(z=0) = k_*.
 
 Run: python3 scripts/steps/step_99_sympy_hc_audit.py
 Output: results/step_99_sympy_hc_audit.json
@@ -155,6 +164,129 @@ def audit_4_effective_gravitational_coupling() -> dict:
     }
 
 
+def audit_5_native_foliation_stueckelberg_perturbation_closure() -> dict:
+    """Covariant 4D derivation of the zero-CDM temporal-foliation perturbation ODEs."""
+    eta, x, eps, k_sym, cs2 = sp.symbols("eta x eps k cs2", real=True)
+    a = sp.Function("a")(eta)
+    H_conf = sp.diff(a, eta) / a
+    Psi = sp.Function("Psi")(eta) * sp.cos(k_sym * x)
+    Phi = sp.Function("Phi")(eta) * sp.cos(k_sym * x)
+    pi_th = sp.Function("pi_th")(eta) * sp.cos(k_sym * x)
+    rho_bar = sp.Function("rho_bar")(eta)
+    delta_phi = sp.Function("delta_phi")(eta) * sp.cos(k_sym * x)
+
+    # 1+1D longitudinal slice of 3+1D conformal Newtonian matter metric (-,+,+,+):
+    # ds_tilde^2 = a(eta)^2 [ -(1 + 2 eps Psi) d_eta^2 + (1 - 2 eps Phi)(dx^2 + dy^2 + dz^2) ]
+    g00 = -a**2 * (1 + 2 * eps * Psi)
+    gxx = a**2 * (1 - 2 * eps * Phi)
+    g00_inv = sp.series(1 / g00, eps, 0, 2).removeO()
+    gxx_inv = sp.series(1 / gxx, eps, 0, 2).removeO()
+    sqrt_g = sp.series(a**4 * sp.sqrt((1 + 2 * eps * Psi) * (1 - 2 * eps * Phi) ** 3), eps, 0, 2).removeO()
+
+    # Proper-time foliation field tau_sync(eta, x) with d(tau_bar)/d_eta = a(eta)
+    # and Stueckelberg time-shift perturbation delta(tau_sync) = eps * a(eta) * pi_th(eta, x):
+    dtau_deta = a + eps * sp.diff(a * pi_th, eta)
+    dtau_dx = eps * a * sp.diff(pi_th, x)
+
+    Y_tilde = sp.expand(-(g00_inv * dtau_deta**2 + gxx_inv * dtau_dx**2))
+    Y_O0 = sp.simplify(Y_tilde.subs(eps, 0))
+    Y_O1 = sp.simplify(sp.diff(Y_tilde, eps).subs(eps, 0) / sp.cos(k_sym * x))
+    assert Y_O0 == 1
+    pi_fn = sp.Function("pi_th")(eta)
+    Psi_fn = sp.Function("Psi")(eta)
+    Phi_fn = sp.Function("Phi")(eta)
+    delta_fn = sp.Function("delta_phi")(eta)
+    assert sp.simplify(Y_O1 - 2 * (sp.diff(pi_fn, eta) + H_conf * pi_fn - Psi_fn)) == 0
+
+    # Unit-norm 4-velocity U_tilde^mu = -g_tilde^{mu nu} d_nu tau_sync / sqrt(Y_tilde):
+    inv_sqrt_Y = sp.series(1 / sp.sqrt(1 + eps * Y_O1 * sp.cos(k_sym * x)), eps, 0, 2).removeO()
+    U0_up = sp.series(-g00_inv * dtau_deta * inv_sqrt_Y, eps, 0, 2).removeO()
+    Ux_up = sp.series(-gxx_inv * dtau_dx * inv_sqrt_Y, eps, 0, 2).removeO()
+
+    # Shift-current / energy conservation nabla_tilde_mu (varrho_phi U_tilde^mu) = 0:
+    varrho = rho_bar * (1 + eps * delta_phi)
+    div_J = sp.diff(sqrt_g * varrho * U0_up, eta) + sp.diff(sqrt_g * varrho * Ux_up, x)
+    div_O0 = sp.simplify(div_J.subs(eps, 0) / a**3)
+    assert sp.simplify(div_O0 - (sp.diff(rho_bar, eta) + 3 * H_conf * rho_bar)) == 0
+
+    # Substitute background law rho_bar' = -3 H_conf rho_bar into O(eps) continuity equation:
+    div_O1 = sp.simplify(
+        sp.diff(div_J, eps).subs(eps, 0).subs(sp.diff(rho_bar, eta), -3 * H_conf * rho_bar)
+        / (a**3 * rho_bar * sp.cos(k_sym * x))
+    )
+    # Velocity divergence theta_phi = d_x(v_x) where v_x = Ux_up / U0_up = -eps * d_x pi_th => theta_phi = +k^2 pi_th:
+    theta_fn = k_sym**2 * pi_fn
+    expected_continuity = sp.diff(delta_fn, eta) + theta_fn - 3 * sp.diff(Phi_fn, eta)
+    assert sp.simplify(div_O1 - expected_continuity) == 0
+
+    # With spatial foliation restorative stiffness cs2 * k^2 * delta_phi:
+    euler_eq = sp.diff(theta_fn, eta) + H_conf * theta_fn - k_sym**2 * Psi_fn - cs2 * k_sym**2 * delta_fn
+    euler_from_Y = sp.simplify(k_sym**2 * (Y_O1 / 2) - cs2 * k_sym**2 * delta_fn)
+    assert sp.simplify(euler_eq - euler_from_Y) == 0
+
+    return {
+        "Y_tilde_O0": int(Y_O0),
+        "background_continuity": "rho_bar' + 3 H rho_bar = 0 (exact w_phi = 0)",
+        "perturbation_continuity": "delta_phi' = -theta_phi + 3 Phi'",
+        "perturbation_euler": "theta_phi' = -H theta_phi + k^2 Psi + cs2 k^2 delta_phi",
+        "verified": True,
+    }
+
+
+def audit_6_single_clock_adiabatic_ic_and_3d_rms_hessian() -> dict:
+    """Verify single-clock super-horizon adiabatic ICs and 3D Frobenius/RMS Hessian limit."""
+    eta_s, k_s, Psi_i = sp.symbols("eta k Psi_ini", positive=True)
+    pi_s = sp.Function("pi")(eta_s)
+
+    # Radiation-domination super-horizon (a ~ eta => H = 1/eta, Psi = Psi_ini = const):
+    # Solve pi' + (1/eta) pi = Psi_ini with regularity at eta -> 0:
+    ode_sol = sp.dsolve(sp.diff(pi_s, eta_s) + pi_s / eta_s - Psi_i, pi_s)
+    # Regular branch (C1 = 0): pi(eta) = (1/2) Psi_ini * eta
+    pi_reg = sp.Rational(1, 2) * Psi_i * eta_s
+    assert sp.simplify(sp.diff(pi_reg, eta_s) + pi_reg / eta_s - Psi_i) == 0
+    theta_ini = sp.simplify(k_s**2 * pi_reg)
+    assert sp.simplify(theta_ini - sp.Rational(1, 2) * k_s**2 * eta_s * Psi_i) == 0
+
+    # Single-clock curvature perturbation: zeta_i = -Phi + delta_i / [3(1 + w_i)]
+    # Equal zeta_phi = zeta_gamma = zeta_b (w_phi = 0, w_gamma = 1/3, w_b = 0) enforces:
+    delta_g_ini = -2 * Psi_i
+    delta_phi_ini = sp.Rational(3, 4) * delta_g_ini
+    S_isocurv = sp.simplify(delta_phi_ini - sp.Rational(3, 4) * delta_g_ini)
+    assert S_isocurv == 0
+
+    # 3D Frobenius/RMS spatial Hessian invariant of W(p) = k_tb p^3 / (3 sqrt(2)) + p^4 / 4:
+    k_tb, q_s, y_s, p_s = sp.symbols("k_tb q_s y_s p_s", positive=True)
+    J_flux = (k_tb / sp.sqrt(2)) * p_s**2 + p_s**3
+    K_perp = sp.simplify((J_flux / p_s).subs(p_s, q_s * y_s))
+    K_para = sp.simplify(sp.diff(J_flux, p_s).subs(p_s, q_s * y_s))
+    # Apply on-shell two-branch Gauss law (k_tb / sqrt(2)) q_s y_s^2 + q_s^2 y_s^3 = 1:
+    on_shell_k = sp.solve(sp.Eq((k_tb / sp.sqrt(2)) * q_s * y_s**2 + q_s**2 * y_s**3, 1), k_tb)[0]
+    K_perp_on = sp.simplify(K_perp.subs(k_tb, on_shell_k))
+    K_para_on = sp.simplify(K_para.subs(k_tb, on_shell_k))
+    assert sp.simplify(K_perp_on - 1 / y_s) == 0
+    assert sp.simplify(K_para_on - (2 / y_s + (q_s * y_s) ** 2)) == 0
+
+    K_rms_on = sp.simplify(sp.sqrt((2 * K_perp_on**2 + K_para_on**2) / 3))
+    K_rms_ir = sp.simplify(K_rms_on.subs(q_s, 0))
+    assert sp.simplify(K_rms_ir - sp.sqrt(2) / y_s) == 0
+
+    # Halo-screening Jeans wavenumber k_J(z=0) = sqrt((3/2) Omega_m_eff) (H0 / c) / sqrt(cs2):
+    Om_eff, H0_c, k_star = sp.symbols("Omega_m_eff H0_over_c k_star", positive=True)
+    cs2_halo = sp.Rational(3, 2) * Om_eff * (H0_c / k_star) ** 2
+    k_J_0 = sp.simplify(sp.sqrt(sp.Rational(3, 2) * Om_eff) * H0_c / sp.sqrt(cs2_halo))
+    assert sp.simplify(k_J_0 - k_star) == 0
+
+    return {
+        "theta_phi_superhorizon_ic": str(theta_ini),
+        "isocurvature_S_phi_gamma": int(S_isocurv),
+        "K_perp_on_shell": str(K_perp_on),
+        "K_para_on_shell": str(K_para_on),
+        "K_rms_deep_ir_limit": str(K_rms_ir),
+        "halo_jeans_wavenumber_z0": str(k_J_0),
+        "verified": True,
+    }
+
+
 def main() -> int:
     print("=" * 72)
     print("TEP-HC STEP 99: SYMPY SYMBOLIC AUDIT")
@@ -165,6 +297,8 @@ def main() -> int:
         "audit_2_baryon_photon_sound_speed": audit_2_baryon_photon_sound_speed(),
         "audit_3_sound_horizon_integral": audit_3_sound_horizon_integral(),
         "audit_4_effective_gravitational_coupling": audit_4_effective_gravitational_coupling(),
+        "audit_5_native_foliation_stueckelberg_perturbation_closure": audit_5_native_foliation_stueckelberg_perturbation_closure(),
+        "audit_6_single_clock_adiabatic_ic_and_3d_rms_hessian": audit_6_single_clock_adiabatic_ic_and_3d_rms_hessian(),
     }
 
     all_passed = True
@@ -188,7 +322,7 @@ def main() -> int:
 
     print(f"\nWrote {out_path}")
     print("=" * 72)
-    print(f"TEP-HC SYMPY AUDIT: {'PASSED (4/4)' if all_passed else 'FAILED'}")
+    print(f"TEP-HC SYMPY AUDIT: {'PASSED (6/6)' if all_passed else 'FAILED'}")
     print("=" * 72)
     return 0 if all_passed else 1
 

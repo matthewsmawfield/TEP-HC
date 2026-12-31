@@ -825,7 +825,6 @@ class Step21CdmFreeLensing:
         _chi2_free_cdm, _likes_free_cdm = _eval_full_cobaya_chi2(0.11813277)
         _chi2_zero_param, _likes_zero_param = _eval_full_cobaya_chi2(branch_mcmc_h0["omega_phi_derived_clock_slope"])
         _delta_chi2_full = float(_chi2_zero_param - _chi2_free_cdm)
-        _delta_aic_full = float(_delta_chi2_full - 2.0)  # 1 fewer free parameter (omega_phi derived from omega_b)
 
         # ------------------------------------------------------------------
         # Part D: Nonlinear Virial Collapse & Scale-Transition Simulation
@@ -1081,7 +1080,6 @@ class Step21CdmFreeLensing:
                 "total_chi2_free_omega_cdm": _chi2_free_cdm,
                 "total_chi2_zero_param_omega_phi": _chi2_zero_param,
                 "delta_chi2_zero_param_minus_free": _delta_chi2_full,
-                "delta_AIC_zero_param_minus_free": _delta_aic_full,
                 "per_likelihood_chi2_free_omega_cdm": _likes_free_cdm,
                 "per_likelihood_chi2_zero_param_omega_phi": _likes_zero_param,
             },

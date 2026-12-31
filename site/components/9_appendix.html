@@ -4,16 +4,19 @@
 
 <h4>A.1.1 Building with TEP Support</h4>
 
-<p>hi_class is installed automatically by pipeline Step 1 (<code>step_00b_install.py</code>), which clones hi_class and applies the native TEP patch from <code>external/patches/hiclass_tep_native.patch</code> to <code>source/background.c</code>, <code>source/input.c</code>, and <code>include/background.h</code>. Manual rebuild:</p>
+<p>hi_class is installed automatically by pipeline Step 1 (<code>step_00b_install.py</code>), which clones hi_class and applies the native TEP background conformal patch from <code>external/patches/hiclass_tep_native.patch</code> to <code>source/background.c</code>, <code>source/input.c</code>, and <code>include/background.h</code> (with <code>external/patches/hiclass_tep_native_clock_well.patch</code> extending that patched tree with the Step 28 native $\omega_{\rm cdm} = 0$ <code>tep_clock_well_mode</code> temporal-foliation perturbation closure in <code>source/perturbations.c</code> and <code>include/perturbations.h</code>). Manual rebuild:</p>
 
 <pre><code>cd external/hi_class/hi_class
 make clean && make</code></pre>
 
-<p><strong>Screening projection notice.</strong> Screening in TEP is represented at theory level by the environmental operator S_Σ(E). Quantities such as ρ_T, R_T(M), S_⊕(r), compactness Φ/c^2, local stellar density, coherence length, proximity, and boundary geometry are domain-specific projections of E, not independent screening mechanisms and not interchangeable universal thresholds.</p>
+<p><strong>Screening projection notice.</strong> Screening in TEP is represented at theory level by the environmental operator $\mathcal{S}_\Sigma(\mathcal{E})$. Quantities such as $\rho_T$, $R_T(M)$, $S_\oplus(r)$, compactness $\Phi/c^2$, local stellar density, coherence length, proximity, and boundary geometry are domain-specific projections of $\mathcal{E}$, not independent screening mechanisms and not interchangeable universal thresholds.</p>
 
 <h3>A.2 Cobaya Installation</h3>
 
-<pre><code>pip install cobaya
+<pre><code class="language-bash"># 1. Install Cobaya
+pip install cobaya
+
+# 2. Install Planck, BAO, and Pantheon+ likelihoods
 cobaya-install planck_2018_lowl.TT planck_2018_lowl.EE \
  planck_2018_lensing.native bao.sdss_dr12_consensus_final \
  sn.pantheonplus --path /path/to/likelihoods</code></pre>
@@ -28,7 +31,7 @@ cobaya-install planck_2018_lowl.TT planck_2018_lowl.EE \
  <li>The Hubble rate and its conformal-time derivative are mathematically mapped using the exact HC conformal-frame mapping $M(z) = A/(1-\alpha_A)$ in <code>background_functions</code> and in the initial-Hubble setter, explicitly evaluating the static conformal geometry.</li>
 </ol>
 
-<p><em>Implementation note (corrected bug).</em> An earlier build used $f_T = 1 - \exp[-(z/z_T)^{n_T}]$ (the complement of the suppression function). This incorrectly inverted the scalar field profile, erroneously mapping the peak kinetic energy to the early universe rather than intermediate redshifts, which logically corrupted the acoustic integration. In addition, the post-processing step that read the spectra used a hard-coded output index and could silently load a stale file from an earlier run. Both issues are fixed: the transition function now uses the shared TEP-C0 implementation (<code>core/cosmology.py</code>), correctly matching the field profile to the Pantheon+ apparent acceleration, and the analysis resolves the most recent hi_class output deterministically. <em>Sign convention (TEP disformal metric):</em> the distance integrand is multiplied by $A(z)$ for null-geodesic propagation in the conformal frame. The legacy SMG alpha-function stub (<code>smg_tep_*</code>) has been retired; production physics lives in the patched <code>background.c</code> (<code>external/patches/hiclass_tep_native.patch</code>).</p>
+<p><em>Implementation note (corrected bug).</em> An earlier build used $f_T = 1 - \exp[-(z/z_T)^{n_T}]$ (the complement of the suppression function). This incorrectly inverted the scalar field profile, erroneously mapping the peak kinetic energy to the early universe rather than intermediate redshifts, which logically corrupted the acoustic integration. In addition, the post-processing step that read the spectra used a hard-coded output index and could silently load a stale file from an earlier run. Both issues are fixed: the transition function now uses the shared TEP-C0 implementation (<code>core/cosmology.py</code>), correctly matching the field profile to the Pantheon+ apparent acceleration, and the analysis resolves the most recent hi_class output deterministically. <em>Sign convention (TEP disformal metric):</em> the distance integrand is multiplied by $A(z)$ for null-geodesic propagation in the conformal frame. The early background-only SMG stub (<code>smg_tep_*</code>) was retired when the exact homogeneous conformal mapping moved natively into <code>background.c</code> (<code>external/patches/hiclass_tep_native.patch</code>); by contrast, Section 4.5's active linear scalar-perturbation diagnostic (<code>gravity_model = tep</code>) evaluates the derived Bellini–Sawicki Horndeski SMG perturbation closure in <code>gravity_models_smg.c</code> and <code>perturbations_smg.c</code>, and Step 28's native $\omega_{\rm cdm} = 0$ temporal-foliation closure runs directly in <code>perturbations.c</code> (<code>external/patches/hiclass_tep_native_clock_well.patch</code>).</p>
 
 <h3>A.3a Derivation of the Conformal-Frame Factor $M(z)$</h3>
 

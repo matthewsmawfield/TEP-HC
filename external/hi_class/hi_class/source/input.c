@@ -2394,6 +2394,17 @@ int input_read_parameters_general(struct file_content * pfc,
   pba->tep_beta_coupling = 1.0;
   pba->tep_screening_s = 1.0;
   pba->tep_kin_boost = 1.0;
+  pba->tep_clock_well_mode = _FALSE_;
+  pba->tep_clock_well_slaved = _FALSE_;
+  pba->tep_clock_well_k_tb = 16.029941621656565;
+  pba->tep_clock_well_kstar_h = 1.5;
+  pba->tep_clock_well_cs2 = -1.0;
+  pba->tep_clock_well_rs_mpc = -1.0;
+  pba->Omega0_tep_well = 0.0;
+  pba->cs2_tep_well_derived = 0.0;
+  pba->q_s_tep_well = 0.0;
+  pba->y_s_tep_well = 0.0;
+  pba->K_rms_tep_well = 0.0;
   class_call(parser_read_string(pfc,"tep_mode",&string1,&flag1,errmsg),
              errmsg,
              errmsg);
@@ -2415,32 +2426,42 @@ int input_read_parameters_general(struct file_content * pfc,
       }
     }
   }
+  class_call(parser_read_string(pfc,"tep_clock_well_mode",&string1,&flag1,errmsg),
+             errmsg,
+             errmsg);
+  if (flag1 == _TRUE_){
+    if((strstr(string1,"y") != NULL) || (strstr(string1,"Y") != NULL)){
+      pba->tep_clock_well_mode = _TRUE_;
+      class_read_double("tep_clock_well_k_tb",pba->tep_clock_well_k_tb);
+      class_read_double("tep_clock_well_kstar_h",pba->tep_clock_well_kstar_h);
+      class_read_double("tep_clock_well_cs2",pba->tep_clock_well_cs2);
+      class_read_double("tep_clock_well_rs_mpc",pba->tep_clock_well_rs_mpc);
+      class_call(parser_read_string(pfc,"tep_clock_well_slaved",&string1,&flag2,errmsg),
+                 errmsg,
+                 errmsg);
+      if ((flag2 == _TRUE_) && ((strstr(string1,"y") != NULL) || (strstr(string1,"Y") != NULL))) {
+        pba->tep_clock_well_slaved = _TRUE_;
+      }
+    }
+  }
   /* Always mark TEP parameters as read if they exist in file_content (for Python wrapper) */
   {
     int index;
     for (index = 0; index < pfc->size; index++) {
-      if (strcmp(pfc->name[index], "epsilon_T") == 0) {
-        pfc->read[index] = _TRUE_;
-      }
-      if (strcmp(pfc->name[index], "z_T") == 0) {
-        pfc->read[index] = _TRUE_;
-      }
-      if (strcmp(pfc->name[index], "n_T") == 0) {
-        pfc->read[index] = _TRUE_;
-      }
-      if (strcmp(pfc->name[index], "tep_k_t") == 0) {
-        pfc->read[index] = _TRUE_;
-      }
-      if (strcmp(pfc->name[index], "tep_n_t") == 0) {
-        pfc->read[index] = _TRUE_;
-      }
-      if (strcmp(pfc->name[index], "tep_beta_coupling") == 0) {
-        pfc->read[index] = _TRUE_;
-      }
-      if (strcmp(pfc->name[index], "tep_screening_s") == 0) {
-        pfc->read[index] = _TRUE_;
-      }
-      if (strcmp(pfc->name[index], "tep_kin_boost") == 0) {
+      if (strcmp(pfc->name[index], "epsilon_T") == 0 ||
+          strcmp(pfc->name[index], "z_T") == 0 ||
+          strcmp(pfc->name[index], "n_T") == 0 ||
+          strcmp(pfc->name[index], "tep_k_t") == 0 ||
+          strcmp(pfc->name[index], "tep_n_t") == 0 ||
+          strcmp(pfc->name[index], "tep_beta_coupling") == 0 ||
+          strcmp(pfc->name[index], "tep_screening_s") == 0 ||
+          strcmp(pfc->name[index], "tep_kin_boost") == 0 ||
+          strcmp(pfc->name[index], "tep_clock_well_mode") == 0 ||
+          strcmp(pfc->name[index], "tep_clock_well_slaved") == 0 ||
+          strcmp(pfc->name[index], "tep_clock_well_k_tb") == 0 ||
+          strcmp(pfc->name[index], "tep_clock_well_kstar_h") == 0 ||
+          strcmp(pfc->name[index], "tep_clock_well_cs2") == 0 ||
+          strcmp(pfc->name[index], "tep_clock_well_rs_mpc") == 0) {
         pfc->read[index] = _TRUE_;
       }
     }
@@ -3313,9 +3334,81 @@ int input_read_parameters_species(struct file_content * pfc,
   if (pba->Omega0_cdm < 0.)
     pba->Omega0_cdm = 0.;
 
-  /* avoid Omega0_cdm exactly zero in synchronous gauge */
-  if ((ppt->gauge == synchronous) && (pba->Omega0_cdm < ppr->Omega0_cdm_min_synchronous)) {
+  /* avoid Omega0_cdm exactly zero in synchronous gauge (unless native zero-CDM TEP clock-well defines the foliation) */
+  if ((ppt->gauge == synchronous) && (pba->tep_clock_well_mode == _FALSE_) && (pba->Omega0_cdm < ppr->Omega0_cdm_min_synchronous)) {
     pba->Omega0_cdm = ppr->Omega0_cdm_min_synchronous;
+  }
+
+  /* Native zero-CDM TEP temporal-foliation clock-well fixed-point closure */
+  if (pba->tep_clock_well_mode == _TRUE_) {
+    class_test((has_cdm_userdefined == _TRUE_) && (pba->Omega0_cdm > 0.0),
+               errmsg,
+               "tep_clock_well_mode = yes requires zero particulate CDM (omega_cdm = 0).");
+    pba->Omega0_cdm = 0.0;
+    {
+      double h2_tep = pba->h * pba->h;
+      double ob_tep = pba->Omega0_b * h2_tep;
+      double Omr_tep = pba->Omega0_g + pba->Omega0_ur + pba->Omega0_idr;
+      double c1_tep = pba->tep_clock_well_k_tb / sqrt(2.0);
+      double om_phi_tep = 0.118;
+      double rs_tep = (pba->tep_clock_well_rs_mpc > 0.0) ? pba->tep_clock_well_rs_mpc : 145.0;
+      double q_s_tep = 0.0, y_s_tep = 1.0, K_rms_tep = 1.0;
+      int iter_fp, iter_nw, idx_u;
+      int n_u = 800;
+      for (iter_fp = 0; iter_fp < 10; iter_fp++) {
+        if (pba->tep_clock_well_rs_mpc <= 0.0) {
+          double om_m_tep = ob_tep + om_phi_tep;
+          double g1_hs = 0.0783 * pow(ob_tep, -0.238) / (1.0 + 39.5 * pow(ob_tep, 0.763));
+          double g2_hs = 0.560 / (1.0 + 21.1 * pow(ob_tep, 1.81));
+          double z_rec_hs = 1048.0 * (1.0 + 0.00124 * pow(ob_tep, -0.738)) * (1.0 + g1_hs * pow(om_m_tep, g2_hs)) - 3.025;
+          double a_rec_hs = 1.0 / (1.0 + z_rec_hs);
+          double u_max = sqrt(a_rec_hs);
+          double u_min = 1.0e-6;
+          double du = (u_max - u_min) / (double)n_u;
+          double Omm_tep = om_m_tep / h2_tep + pba->Omega0_ncdm_tot;
+          double Oml_tep = 1.0 - pba->Omega0_k - Omr_tep - Omm_tep;
+          double sum_rs = 0.0;
+          for (idx_u = 0; idx_u <= n_u; idx_u++) {
+            double u_v = u_min + du * (double)idx_u;
+            double a_v = u_v * u_v;
+            double a2H_v = pba->H0 * sqrt(Omr_tep + Omm_tep * a_v + Oml_tep * pow(a_v, 4));
+            double Rb_v = 0.75 * (pba->Omega0_b / pba->Omega0_g) * a_v;
+            double cs_v = 1.0 / sqrt(3.0 * (1.0 + Rb_v));
+            double w_trap = ((idx_u == 0) || (idx_u == n_u)) ? 0.5 : 1.0;
+            sum_rs += w_trap * (2.0 * u_v * cs_v / a2H_v);
+          }
+          rs_tep = sum_rs * du;
+        }
+        q_s_tep = pba->Omega0_b * (pba->H0 * rs_tep);
+        y_s_tep = (q_s_tep < 1.0) ? sqrt(1.0 / (c1_tep * q_s_tep)) : pow(q_s_tep, -2.0 / 3.0);
+        for (iter_nw = 0; iter_nw < 16; iter_nw++) {
+          double f_nw = c1_tep * q_s_tep * y_s_tep * y_s_tep + q_s_tep * q_s_tep * pow(y_s_tep, 3) - 1.0;
+          double fp_nw = 2.0 * c1_tep * q_s_tep * y_s_tep + 3.0 * q_s_tep * q_s_tep * y_s_tep * y_s_tep;
+          y_s_tep -= f_nw / fp_nw;
+        }
+        {
+          double K_perp = 1.0 / y_s_tep;
+          double K_para = 2.0 / y_s_tep + pow(q_s_tep * y_s_tep, 2);
+          K_rms_tep = sqrt((2.0 * K_perp * K_perp + K_para * K_para) / 3.0);
+        }
+        om_phi_tep = ob_tep / K_rms_tep;
+      }
+      pba->Omega0_tep_well = om_phi_tep / h2_tep;
+      pba->q_s_tep_well = q_s_tep;
+      pba->y_s_tep_well = y_s_tep;
+      pba->K_rms_tep_well = K_rms_tep;
+      if (pba->tep_clock_well_cs2 >= 0.0) {
+        pba->cs2_tep_well_derived = pba->tep_clock_well_cs2;
+      }
+      else if (pba->tep_clock_well_kstar_h > 0.0) {
+        double k_star_mpc = pba->tep_clock_well_kstar_h * pba->h;
+        double Om_eff_tep = pba->Omega0_b + pba->Omega0_tep_well;
+        pba->cs2_tep_well_derived = 1.5 * Om_eff_tep * pow(pba->H0 / k_star_mpc, 2);
+      }
+      else {
+        pba->cs2_tep_well_derived = 0.0;
+      }
+    }
   }
 
   /* At this point all the species should be set, and used for the budget equation below */
@@ -3378,6 +3471,7 @@ int input_read_parameters_species(struct file_content * pfc,
   Omega_tot += pba->Omega0_b;
   Omega_tot += pba->Omega0_ur;
   Omega_tot += pba->Omega0_cdm;
+  Omega_tot += pba->Omega0_tep_well;
   Omega_tot += pba->Omega0_idm;
   Omega_tot += pba->Omega0_dcdmdr;
   Omega_tot += pba->Omega0_idr;
@@ -5951,6 +6045,17 @@ int input_default_params(struct background *pba,
 
   /** 4) CDM density */
   pba->Omega0_cdm = 0.1201075/pow(pba->h,2);
+  pba->tep_clock_well_mode = _FALSE_;
+  pba->tep_clock_well_slaved = _FALSE_;
+  pba->tep_clock_well_k_tb = 16.029941621656565;
+  pba->tep_clock_well_kstar_h = 1.5;
+  pba->tep_clock_well_cs2 = -1.0;
+  pba->tep_clock_well_rs_mpc = -1.0;
+  pba->Omega0_tep_well = 0.0;
+  pba->cs2_tep_well_derived = 0.0;
+  pba->q_s_tep_well = 0.0;
+  pba->y_s_tep_well = 0.0;
+  pba->K_rms_tep_well = 0.0;
 
   /** 5) ncdm sector */
   /** 5.a) Number of distinct species */

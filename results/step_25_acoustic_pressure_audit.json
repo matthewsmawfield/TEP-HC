@@ -28,9 +28,9 @@
     }
   },
   "finite_pressure_comparison_completed": false,
-  "bbn_source_sha256": "29606d8b1fd5581f979f489475ef58f36aaa9a98baf63ffcda5654a7ceb422e0",
+  "bbn_source_sha256": "88bf3d6c170f1e1208b9a4fd1585c828c36e0a576a8c9a9f15642b8d911711bc",
   "classy_library": "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-HC/external/hi_class/hi_class/build/lib.macosx-11.1-arm64-cpython-313/classy.cpython-313-darwin.so",
-  "classy_sha256": "818539b752b55125f48c2f76e5569e6ec04555e17d98d7026a81e419bb65d1af",
+  "classy_sha256": "61334a30b81b94baf008041b2162abef8c986ebe688ee503ca2aaf9e7513abea",
   "script_sha256": "aa31ba24d7837d9bdcc49b98115f446587bf41f4c7fec1b6f030397ba1fa57fc",
   "sound_speed_squared_requested": 0.00503690860773789,
   "multipole_range": [
@@ -56,11 +56,11 @@
         "gauge": "newtonian",
         "omega_cdm": 0.11794311926902028
       },
-      "100_theta_s": 1.0411052462570363,
-      "sigma8": 0.8094807493692968,
+      "100_theta_s": 1.0411052451164782,
+      "sigma8": 0.8094806557845616,
       "derived": {
-        "rs_rec": 145.00107759533492,
-        "z_rec": 1088.5238009309776
+        "rs_rec": 145.00107744005243,
+        "z_rec": 1088.523802704939
       }
     }
   },

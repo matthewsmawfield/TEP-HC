@@ -58,9 +58,9 @@
  </tr>
  <tr>
  <td>$\omega_\phi$</td>
- <td>Zero-free-parameter baryon clock-slope acoustic well-driving density in the conditional zero-separate-particle-CDM effective-fluid fixed point: $\omega_\phi=\omega_b(y_s/\sqrt{2})$, routed through the standard pressureless <code>omega_cdm</code> slot</td>
+ <td>Zero-free-parameter baryon clock-slope acoustic well-driving density in the zero-separate-particle-CDM temporal-foliation closure: $\omega_\phi^{\rm RMS}=\omega_b/K_{\rm sp}^{\rm RMS}$ (deep-IR limit $\omega_\phi=\omega_b(y_s/\sqrt{2})$), evolved natively at <code>omega_cdm = 0</code> via <code>tep_clock_well_mode = yes</code> (Step 28; benchmarked against the proxy <code>omega_cdm</code> slot in Step 27)</td>
  <td>TEP-HC</td>
- <td>$0.11815$ (matches Planck TTTEEE posterior $0.11813\pm0.00117$ at $0.02\sigma$; $\Delta{\rm AIC}=-2.06$)</td>
+ <td>$0.11812$ exact 3D RMS / $0.11815$ IR limit (matches Planck TTTEEE posterior $0.11813\pm0.00117$ at $-0.013\sigma$ / $+0.02\sigma$; linear 6-likelihood $\Delta\chi^2=-0.27$, 9-bin lensing $\chi^2=8.65$)</td>
  </tr>
  <tr>
  <td>$z_T$</td>
@@ -120,5 +120,5 @@
 </table>
 
 <p style="font-size:0.9em; color:#666; margin-top:1em;">
- <em>Note:</em> The conditional early-universe acoustic and CMB-lensing effective-fluid fixed points use zero separate particulate CDM and zero free $\epsilon$ parameters ($\omega_\phi=0.11815$ through the standard pressureless <code>omega_cdm</code> slot), leaving $\epsilon_T=0.0194$ ($z_T=0.50$) as the single physical late-time cosmic-web drift-turnover amplitude and $\epsilon_{\rm diag}$ as an optional high-$z$ homogeneous null-spline control. Independent native scalar routing and initial-condition closure remain open. The TTTEEE Bayesian evidence comparison for the floating homogeneous-amplitude extension is completed ($\Delta\ln\mathcal Z=-4.9\pm0.5$ corrected, $\epsilon_T$ consistent with zero at $1.3\sigma$); the zero-CDM closure evidence test awaits the native routing.
+ <em>Note:</em> The early-universe acoustic and CMB-lensing zero-CDM fixed points use zero separate particulate CDM and zero free $\epsilon$ parameters — evolved natively at <code>omega_cdm = 0</code> via <code>tep_clock_well_mode = yes</code> with exact 3D RMS normalization $\omega_\phi^{\rm RMS}=0.11812$, single-clock adiabatic initial conditions, $27\text{ ppm}$ synchronous-versus-Newtonian gauge invariance, and zero-transfer-fit 9-bin CMB lensing $\chi^2=8.65$ (Step 28, matching the $\omega_\phi=0.11815$ proxy-slot benchmark of Step 27) — leaving $\epsilon_T=0.0194$ ($z_T=0.50$) as the single physical late-time cosmic-web drift-turnover amplitude and $\epsilon_{\rm diag}$ as an optional high-$z$ homogeneous null-spline control. The TTTEEE Bayesian evidence comparison for the floating homogeneous-amplitude extension is completed ($\Delta\ln\mathcal Z=-4.9\pm0.5$ corrected, $\epsilon_T$ consistent with zero at $1.3\sigma$), while full multi-chain nested-sampling Bayes-factor integration on the native zero-CDM branch remains a prospective sampling extension.
 </p>

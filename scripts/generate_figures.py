@@ -103,8 +103,9 @@ def figure_4_h0_comparison():
     )
 
     out = FIGURES_DIR / 'figure_2_H0_comparison.png'
-    save_fig(fig, out)
-    print(f"  Generated {out.name}")
+    fig.savefig(out, dpi=300, bbox_inches='tight', facecolor='white')
+    plt.close(fig)
+    print(f"  Generated {out.name} (300 dpi)")
 
 
 def figure_5_jordan_theta_s():

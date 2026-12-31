@@ -185,7 +185,7 @@ class HTMLToMarkdownConverter {
             const version = (manifest.version || 'v0.8').replace(/\s*\([^)]*\)\s*/g, '').trim();
             const codename = manifest.codename || 'Cambridge';
             const firstPublished = manifest.first_published || '8 June 2026';
-            const lastUpdated = manifest.last_updated || manifest.date || '30 September 2026';
+            const lastUpdated = manifest.last_updated || manifest.date || '31 December 2026';
             
             const header = `# ${markdownTitle}\n**${author}**\nVersion: ${version} (${codename})\nFirst published: ${firstPublished} · Last updated: ${lastUpdated}\nDOI: 10.5281/zenodo.20572722\n\n---\n\n`;
             
